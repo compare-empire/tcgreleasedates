@@ -22,10 +22,10 @@ export default function Home() {
   const up = upcomingSets();
   const out = releasedSets();
   const games = gamesWithPages();
-  // The four soonest upcoming sets of the biggest games, each with a priced booster box or ETB.
+  // The four soonest upcoming sets of the biggest games, each with a priced booster box or ETB that has a photo.
   const BIG = ["pkm", "mtg", "op", "rb", "lor", "ygo", "pkj", "gun"];
   const big = up
-    .filter((s) => BIG.includes(s.line) && hasProductPage(headlineProduct(s)))
+    .filter((s) => BIG.includes(s.line) && hasProductPage(headlineProduct(s)) && Boolean(headlineProduct(s).image))
     .filter((s, i, all) => all.findIndex((x) => x.line === s.line) === i)
     .slice(0, 4);
   return (
