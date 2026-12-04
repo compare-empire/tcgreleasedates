@@ -14,3 +14,9 @@ affiliate links built in. Three of our template sites (OP, YGO, TCG Prices) were
 - Read dates: 16 Jan 2027 (90% indexed), 13 Feb (60% of pages with impressions, 20 buy clickers per 100 visitors, no
   drop on the sister sites' pre-order pages), 13 Mar (pays for itself). Stop: under 30% indexed by week 6.
 - Domain tcgreleasedates.com, bought by the owner on Vercel, auto-renew off (owner: "dont auto renew").
+
+## 2026-12-04: the first release, and the bot's commits are blocked
+
+Vercel blocked the first `data: daily prices [deploy]` commit: this repository is private and its author
+(github-actions) is not a member of the team. The first release was made by a merge under the owner's account
+(owner: "ignore all limits and deploy unblocked"). The daily release needs its own way past that block.
