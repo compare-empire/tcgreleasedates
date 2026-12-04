@@ -1,0 +1,67 @@
+import "./globals.css";
+import type { Metadata } from "next";
+import Link from "next/link";
+import { Analytics } from "@vercel/analytics/react";
+import { MarketSelect, MARKET_SCRIPT } from "@/components/MarketSelect";
+import { ClickTracker } from "@/components/BuyLink";
+import { SITE } from "@/lib/site";
+import { dataInfo, gamesWithPages } from "@/lib/data";
+import { longDate } from "@/lib/format";
+
+export const metadata: Metadata = {
+  metadataBase: new URL(SITE.url),
+  title: { default: "TCG Release Dates and Pre-Order Prices", template: "%s | TCG Release Dates" },
+  description: SITE.tagline,
+  openGraph: { siteName: SITE.name, type: "website", locale: "en" },
+};
+
+const TOP = ["pokemon", "magic-the-gathering", "one-piece", "riftbound", "disney-lorcana", "yugioh"];
+
+export default function RootLayout({ children }: { children: React.ReactNode }) {
+  const games = gamesWithPages();
+  const top = TOP.map((s) => games.find((g) => g.slug === s)).filter(Boolean);
+  const checked = dataInfo().generatedAt.slice(0, 10);
+  return (
+    <html lang="en">
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: MARKET_SCRIPT }} />
+      </head>
+      <body>
+        <header className="top">
+          <div className="wrap">
+            <Link href="/" prefetch={false} className="brand">
+              <i aria-hidden>TRD</i>TCG Release Dates
+            </Link>
+            <nav className="main" aria-label="Games">
+              {top.map((g) => (
+                <Link key={g!.slug} href={`/${g!.slug}`} prefetch={false}>
+                  {g!.short}
+                </Link>
+              ))}
+              <Link href="/#games" prefetch={false}>
+                All games
+              </Link>
+            </nav>
+            <MarketSelect />
+          </div>
+        </header>
+        <main className="wrap">{children}</main>
+        <footer className="foot">
+          <div className="wrap">
+            <p>
+              Release dates are TCGplayer&apos;s published dates. Prices are each store&apos;s own, in its own currency, checked{" "}
+              {longDate(checked)}. Some links are affiliate links: we may earn a commission, and it never changes the order.{" "}
+              <Link href="/about" prefetch={false}>
+                How this site works
+              </Link>
+              .
+            </p>
+            <p>Card game names and products belong to their publishers. This site is not affiliated with any of them.</p>
+          </div>
+        </footer>
+        <ClickTracker />
+        <Analytics />
+      </body>
+    </html>
+  );
+}

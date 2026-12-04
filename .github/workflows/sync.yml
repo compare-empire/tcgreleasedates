@@ -1,0 +1,46 @@
+name: Daily prices
+# Once a day, after TCG Prices' morning import has published (its refresh-prices.yml runs 21:37 UTC), read its public
+# data (Specifxx/tcgcompare data/public: every Compare Empire sister site's store prices by TCGplayer product id),
+# keep the release window and commit it. The commit subject carries [deploy]: that is this site's one build a day.
+on:
+  schedule:
+    - cron: "23 23 * * *"
+  workflow_dispatch:
+
+concurrency:
+  group: tcgreleasedates-data
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: Specifxx/tcgcompare
+          path: tcgprices-data
+          sparse-checkout: data/public
+          sparse-checkout-cone-mode: true
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - run: npm ci
+      - name: Sync the release window
+        run: npx tsx scripts/sync.ts
+        env:
+          TCGPRICES_DIR: tcgprices-data
+      - run: npm test
+      - name: Commit
+        run: |
+          git config user.name "tcgreleasedates-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add data
+          if git diff --cached --quiet; then echo "No change."; exit 0; fi
+          git commit -m "data: daily prices [deploy]"
+          git push

@@ -1,0 +1,160 @@
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import type { Metadata } from "next";
+import { FromPrice, PriceTable } from "@/components/PriceTable";
+import { JsonLd, breadcrumbs } from "@/components/JsonLd";
+import { allArchivedProducts, archivedProduct, buildToday, gameOf, isSetIndexable, liveSets, productBySlug, productPages, storeName } from "@/lib/data";
+import { gameBySlug } from "@/lib/games";
+import { fromCents } from "@/lib/headline";
+import { daysFrom, isUpcoming, sellersIn } from "@/lib/window";
+import { longDate, money } from "@/lib/format";
+import type { ReleaseProduct } from "@/lib/types";
+import { SITE } from "@/lib/site";
+
+export const dynamicParams = false;
+export function generateStaticParams() {
+  return [
+    ...liveSets().flatMap((s) => productPages(s).map((p) => ({ game: gameOf(s).slug, set: s.slug, product: p.slug }))),
+    ...allArchivedProducts().map((p) => ({ game: gameOf(p).slug, set: p.setSlug, product: p.slug })),
+  ];
+}
+
+export function generateMetadata({ params }: { params: { game: string; set: string; product: string } }): Metadata {
+  const g = gameBySlug(params.game);
+  const path = `/${params.game}/${params.set}/${params.product}`;
+  if (!g) return {};
+  const hit = productBySlug(params.set, params.product);
+  if (!hit) {
+    const a = archivedProduct(params.product);
+    return a ? { title: a.name, robots: { index: false, follow: true }, alternates: { canonical: path } } : {};
+  }
+  const { set: s, product: p } = hit;
+  const up = isUpcoming(s, buildToday());
+  const us = p.offers.filter((o) => o[4] === "US" && (o[2] & 3) !== 0).sort((a, b) => a[1] - b[1]);
+  return {
+    title: up ? `${p.name} Pre-Order: Cheapest Price Now` : `${p.name}: Cheapest Price in Stock`,
+    description: `${p.name} ${up ? "releases" : "released"} ${s.releasedOn ? `on ${longDate(s.releasedOn)}` : "soon"}.${
+      us.length ? ` From ${money(us[0][1], "US")} in the US across ${sellersIn(p, "US")} sellers.` : ""
+    } Compare every store${up ? " taking pre-orders" : ""}, cheapest first.`,
+    alternates: { canonical: path },
+    robots: isSetIndexable(s) ? undefined : { index: false, follow: true },
+  };
+}
+
+function productJsonLd(p: ReleaseProduct, url: string, upcoming: boolean) {
+  const us = p.offers.filter((o) => o[4] === "US" && (o[2] & 3) !== 0);
+  const out: Record<string, unknown> = { "@context": "https://schema.org", "@type": "Product", name: p.name, url, ...(p.image ? { image: p.image } : {}) };
+  if (us.length) {
+    const cents = us.map((o) => o[1]);
+    out.offers = {
+      "@type": "AggregateOffer",
+      priceCurrency: "USD",
+      lowPrice: (Math.min(...cents) / 100).toFixed(2),
+      highPrice: (Math.max(...cents) / 100).toFixed(2),
+      offerCount: us.length,
+      availability: upcoming ? "https://schema.org/PreOrder" : "https://schema.org/InStock",
+    };
+  }
+  return out;
+}
+
+export default function ProductPage({ params }: { params: { game: string; set: string; product: string } }) {
+  const g = gameBySlug(params.game);
+  if (!g) notFound();
+  const hit = productBySlug(params.set, params.product);
+  if (!hit) {
+    const a = archivedProduct(params.product);
+    if (!a || a.setSlug !== params.set || a.line !== g.id) notFound();
+    return (
+      <>
+        <div className="crumbs">
+          <Link href="/" prefetch={false}>Home</Link> › <Link href={`/${g.slug}`} prefetch={false}>{g.name}</Link> ›{" "}
+          <Link href={`/${g.slug}/${a.setSlug}`} prefetch={false}>{a.setName}</Link> › {a.name}
+        </div>
+        <h1>{a.name}</h1>
+        <p className="lede">Fewer than two stores list this product now, so we no longer compare its price.</p>
+        <p>
+          <Link href={`/${g.slug}/${a.setSlug}`} prefetch={false}>{a.setName}</Link> ·{" "}
+          <Link href={`/${g.slug}`} prefetch={false}>Upcoming {g.short} releases</Link>
+        </p>
+      </>
+    );
+  }
+  const { set: s, product: p } = hit;
+  if (gameOf(s).id !== g.id) notFound();
+  const today = buildToday();
+  const up = isUpcoming(s, today);
+  const days = s.releasedOn ? daysFrom(today, s.releasedOn) : null;
+  const setPath = `/${g.slug}/${s.slug}`;
+  const path = `${setPath}/${p.slug}`;
+  const others = productPages(s).filter((x) => x.slug !== p.slug);
+  return (
+    <>
+      <JsonLd data={productJsonLd(p, `${SITE.url}${path}`, up)} />
+      <JsonLd
+        data={breadcrumbs([
+          { name: "Home", url: SITE.url },
+          { name: g.name, url: `${SITE.url}/${g.slug}` },
+          { name: s.name, url: `${SITE.url}${setPath}` },
+          { name: p.name, url: `${SITE.url}${path}` },
+        ])}
+      />
+      <div className="crumbs">
+        <Link href="/" prefetch={false}>Home</Link> › <Link href={`/${g.slug}`} prefetch={false}>{g.name}</Link> ›{" "}
+        <Link href={setPath} prefetch={false}>{s.name}</Link> › {p.type ?? "Product"}
+      </div>
+      <h1>{up ? `${p.name} pre-order: cheapest price` : `${p.name}: cheapest price in stock`}</h1>
+      <p className="lede">
+        {up ? "Releases" : "Released"} {s.releasedOn ? longDate(s.releasedOn) : "on a date not announced yet"}. Every store we found
+        {up ? " taking pre-orders" : " selling it"}, cheapest first, in your country&apos;s currency.
+      </p>
+      <dl className="facts">
+        <div>
+          <dt>Lowest price</dt>
+          <dd><FromPrice cents={fromCents(p)} /></dd>
+        </div>
+        <div>
+          <dt>Release date</dt>
+          <dd>{s.releasedOn ? longDate(s.releasedOn) : "Not announced"}</dd>
+        </div>
+        <div>
+          <dt>{up ? "Days to go" : "Released"}</dt>
+          <dd>{days == null ? "–" : up ? days : days === 0 ? "Today" : `${-days} days ago`}</dd>
+        </div>
+        {p.marketCents ? (
+          <div>
+            <dt>TCGplayer market price</dt>
+            <dd>{money(p.marketCents, "US")}</dd>
+          </div>
+        ) : null}
+      </dl>
+      <section className="prod">
+        {p.image ? <img src={p.image} alt={p.name} width={120} height={120} /> : <div />}
+        <div>
+          <h2 style={{ marginTop: 0 }}>{up ? "Where to pre-order it" : "Where to buy it"}</h2>
+          <PriceTable product={p} ebayQuery={`${g.ebay} ${s.name} ${p.type ?? ""}`.trim()} placement="product" limit={30} />
+        </div>
+      </section>
+      <p className="note">
+        Prices are each store&apos;s item price in its own currency, before shipping, from {storeName("tcgplayer")} and the stores
+        we read every day. A store&apos;s pre-order can ship a few days either side of the release date.
+      </p>
+      {others.length ? (
+        <>
+          <h2>More from {s.name}</h2>
+          <ul>
+            {others.map((x) => (
+              <li key={x.slug}>
+                <Link href={`${setPath}/${x.slug}`} prefetch={false}>{x.name}</Link>{" "}
+                <span className="muted"><FromPrice cents={fromCents(x)} /></span>
+              </li>
+            ))}
+          </ul>
+        </>
+      ) : null}
+      <p>
+        <Link href={setPath} prefetch={false}>{s.name}: every product and its release date</Link>
+      </p>
+    </>
+  );
+}
