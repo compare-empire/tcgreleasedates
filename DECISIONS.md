@@ -1,0 +1,16 @@
+# Decisions
+
+## 2026-12-04: Why this site exists, and its SEO rules
+
+The owner asked for a new site that follows solid SEO practice, different from the template sites, that earns like
+them, and then named the idea: a site only for new releases and pre-orders, priced from our existing sites, with
+affiliate links built in. Three of our template sites (OP, YGO, TCG Prices) were demoted site-wide in Nov 2026 with
+47-86% of their sitemap URLs earning nothing, so this site is built the other way round:
+
+- About 200 indexable pages at a time, every one with real prices from 2+ sellers. A set drops out of the sitemap 60
+  days after release and its page becomes noindex, but stays.
+- Titles name the buying decision ("pre-order: cheapest price", "release date and where to buy").
+- Static pages, no ads or pop-ups at launch, one tracked buy_click event per outbound click.
+- Read dates: 16 Jan 2027 (90% indexed), 13 Feb (60% of pages with impressions, 20 buy clickers per 100 visitors, no
+  drop on the sister sites' pre-order pages), 13 Mar (pays for itself). Stop: under 30% indexed by week 6.
+- Domain tcgreleasedates.com, bought by the owner on Vercel, auto-renew off (owner: "dont auto renew").

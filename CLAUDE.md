@@ -1,0 +1,36 @@
+# Working in this repo
+
+TCG Release Dates (tcgreleasedates.com): upcoming and just-released sealed products for every TCG, priced from the
+Compare Empire sister sites' data. Read `README.md`, then `DECISIONS.md`. It is an SEO proof of concept: keep it small.
+
+## Rules
+
+- **Data only from TCG Prices' public files**, matched by TCGplayer product id (`scripts/sync.ts`). Never visit a store,
+  never match by title, never add a database. Never edit `data/` by hand.
+- **Never an eBay price**, never a converted price, never a sold-out or stale row. eBay is a tagged search row.
+- **Never invent a release date.** A date is TCGplayer's published one, or "Date not announced".
+- **Small on purpose.** A set is indexable only in the window (upcoming or released 60 days ago or less) with a product
+  2+ sellers price in one market; a product page needs a main sealed type (`PAGE_TYPES`) and 2+ sellers in one market.
+  The sitemap lists only indexable pages (`tests/sitemap.test.ts`). Don't add page types (tags, filters, per-store
+  pages) without the owner.
+- **URLs never 404 once live**: `data/archive.json` keeps every set and product page that left; they render noindex.
+- **Static only**: `generateStaticParams` + `dynamicParams = false`, no `revalidate`, no request reads, `prefetch={false}`
+  (`tests/cost-rules.test.ts`).
+- **Links**: buy links go straight to the store, TCGplayer or eBay with our tags (`src/lib/affiliate.ts`). A page
+  carries at most ONE link to another Compare Empire site, in the footer. This site is on the trading-card side.
+
+## Deploys are gated: never add `[deploy]` to a commit subject
+
+Production builds only a commit whose SUBJECT carries `[deploy]` (`scripts/vercel-ignore-build.sh`). The daily data
+commit (`data: daily prices [deploy]`) is the one build a day. "Push to prod" means land on `main` and ride it.
+`claude/*` branches never deploy.
+
+## Checks
+
+```
+npm run typecheck
+npm run lint
+npm test
+```
+
+Record non-obvious decisions in `DECISIONS.md` (newest at the bottom).
