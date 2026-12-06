@@ -1,4 +1,12 @@
 {
- "sets": {},
+ "sets": {
+  "starter-set-heavensward": {
+   "id": 24742,
+   "slug": "starter-set-heavensward",
+   "name": "Starter Set: Heavensward",
+   "line": "ff",
+   "releasedOn": "2026-10-06"
+  }
+ },
  "products": {}
 }
