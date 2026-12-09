@@ -6,7 +6,54 @@
    "name": "Starter Set: Heavensward",
    "line": "ff",
    "releasedOn": "2026-10-06"
+  },
+  "beyond-the-brave": {
+   "id": 24815,
+   "slug": "beyond-the-brave",
+   "name": "Beyond the Brave",
+   "line": "ygo",
+   "releasedOn": "2026-10-09"
+  },
+  "homeworlds": {
+   "id": 24812,
+   "slug": "homeworlds",
+   "name": "Homeworlds",
+   "line": "swu",
+   "releasedOn": "2026-10-09"
   }
  },
- "products": {}
+ "products": {
+  "beyond-the-brave-booster-box-1st-edition": {
+   "slug": "beyond-the-brave-booster-box-1st-edition",
+   "name": "Beyond the Brave Booster Box [1st Edition]",
+   "type": "Booster Box",
+   "setSlug": "beyond-the-brave",
+   "setName": "Beyond the Brave",
+   "line": "ygo"
+  },
+  "homeworlds-booster-case": {
+   "slug": "homeworlds-booster-case",
+   "name": "Homeworlds - Booster Case",
+   "type": "Case",
+   "setSlug": "homeworlds",
+   "setName": "Homeworlds",
+   "line": "swu"
+  },
+  "homeworlds-booster-display": {
+   "slug": "homeworlds-booster-display",
+   "name": "Homeworlds - Booster Display",
+   "type": "Booster Box",
+   "setSlug": "homeworlds",
+   "setName": "Homeworlds",
+   "line": "swu"
+  },
+  "homeworlds-carbonite-edition-booster-display": {
+   "slug": "homeworlds-carbonite-edition-booster-display",
+   "name": "Homeworlds Carbonite Edition - Booster Display",
+   "type": "Booster Box",
+   "setSlug": "homeworlds",
+   "setName": "Homeworlds",
+   "line": "swu"
+  }
+ }
 }
