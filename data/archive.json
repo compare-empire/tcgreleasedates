@@ -54,6 +54,14 @@
    "setSlug": "homeworlds",
    "setName": "Homeworlds",
    "line": "swu"
+  },
+  "my-hero-academia-special-booster-booster-box-case": {
+   "slug": "my-hero-academia-special-booster-booster-box-case",
+   "name": "My Hero Academia Special Booster - Booster Box Case",
+   "type": "Case",
+   "setSlug": "ue25bt-my-hero-academia-special-booster",
+   "setName": "UE25BT: My Hero Academia Special Booster",
+   "line": "ua"
   }
  }
 }
