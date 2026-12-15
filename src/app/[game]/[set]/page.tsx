@@ -1,3 +1,4 @@
+import { ReleaseShare } from "@/components/ReleaseShare";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
@@ -122,6 +123,7 @@ export default function SetPage({ params }: { params: { game: string; set: strin
           <dd>{sellers(s)}</dd>
         </div>
       </dl>
+      <ReleaseShare name={s.name} path={path} day={up ? s.releasedOn : null} />
       <p className="note">
         The release date is the one TCGplayer lists for this set. Stores sometimes ship pre-orders a few days before or after it.
       </p>

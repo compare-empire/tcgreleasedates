@@ -1,3 +1,4 @@
+import { ReleaseShare } from "@/components/ReleaseShare";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
@@ -128,6 +129,7 @@ export default function ProductPage({ params }: { params: { game: string; set: s
           </div>
         ) : null}
       </dl>
+      <ReleaseShare name={p.name} path={path} day={up ? s.releasedOn : null} />
       <section className="prod">
         {p.image ? <img src={p.image} alt={p.name} width={120} height={120} /> : <div />}
         <div>
