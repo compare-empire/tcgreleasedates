@@ -20,3 +20,13 @@ affiliate links built in. Three of our template sites (OP, YGO, TCG Prices) were
 Vercel blocked the first `data: daily prices [deploy]` commit: this repository is private and its author
 (github-actions) is not a member of the team. The first release was made by a merge under the owner's account
 (owner: "ignore all limits and deploy unblocked"). The daily release needs its own way past that block.
+
+## 2026-12-16: the takeover pop-up
+
+Owner, 16 Dec: "All sites should have popups", by the programmes each site has (here TCGplayer and eBay), "deploy these urgently".
+The shared kit (`lib/takeover-kit.ts`, `components/TakeoverKit.tsx`, the same files on every Compare Empire site; DexCompare's
+11-16 Dec rules: every page, 5 s close lock, once more 45 s after a close, at most 12 a visit, never while typing, never Amazon)
+through `components/SiteTakeover.tsx`, 16 Dec to 16 Jan 2027. No Tailwind here, so the kit's classes are `app/takeover-kit.css`,
+generated and scoped to `[data-tko-scope]`. Products from the static `/takeover.json` (the window's sealed products, most sellers
+first); each browser gets TCGplayer (market price in US$, never converted; sub id `trd-<market>-takeover-tcg`) or eBay (a tagged
+search, `trd-<market>-takeover-ebay`, no eBay price), 50/50. Off: `SITE_TAKEOVER_ON = false`.
