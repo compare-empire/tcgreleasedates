@@ -1,9 +1,11 @@
 import "./globals.css";
+import "./takeover-kit.css";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Analytics } from "@vercel/analytics/react";
 import { MarketSelect, MARKET_SCRIPT } from "@/components/MarketSelect";
 import { ClickTracker } from "@/components/BuyLink";
+import { SiteTakeover } from "@/components/SiteTakeover";
 import { SITE } from "@/lib/site";
 import { dataInfo, gamesWithPages } from "@/lib/data";
 import { longDate } from "@/lib/format";
@@ -63,6 +65,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         </footer>
         <ClickTracker />
         <Analytics />
+        {/* The takeover pop-up (owner, 2026-12-16): browser only (SiteTakeover.tsx, lib/takeover-kit.ts). */}
+        <SiteTakeover />
       </body>
     </html>
   );
