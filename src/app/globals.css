@@ -101,7 +101,8 @@ nav.main a{white-space:nowrap;flex:none}
 .feat{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:22px 0 6px}
 .feat a{display:block;border:1px solid var(--line);border-radius:10px;padding:12px;text-decoration:none;color:var(--ink);background:#fff}
 .feat a:hover{border-color:var(--acc)}
-.feat img{width:100%;aspect-ratio:1;object-fit:contain;background:var(--soft);border-radius:6px;margin-bottom:8px}
+/* Box shots are wide: 4:3 on white (design pass 2026-12-16). The img's height attribute had made it 200px tall with grey bands. */
+.feat img{width:100%;height:auto;aspect-ratio:4/3;object-fit:contain;background:#fff;mix-blend-mode:multiply;border-radius:6px;margin-bottom:8px}
 .feat b{display:block;font-size:15px;line-height:1.25}
 .feat a>span{display:block;font-size:13px;color:var(--mut);margin-top:3px}
 .feat .p{color:var(--ink);font-weight:700;font-variant-numeric:tabular-nums}
