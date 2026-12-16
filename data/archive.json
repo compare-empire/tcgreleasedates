@@ -20,6 +20,34 @@
    "name": "Homeworlds",
    "line": "swu",
    "releasedOn": "2026-10-09"
+  },
+  "brightness-of-hope": {
+   "id": 24716,
+   "slug": "brightness-of-hope",
+   "name": "Brightness of Hope",
+   "line": "fw",
+   "releasedOn": "2026-10-16"
+  },
+  "distorted-reflections-alter-edition": {
+   "id": 24867,
+   "slug": "distorted-reflections-alter-edition",
+   "name": "Distorted Reflections Alter Edition",
+   "line": "ga",
+   "releasedOn": "2026-10-16"
+  },
+  "hyperia-city": {
+   "id": 24740,
+   "slug": "hyperia-city",
+   "name": "Hyperia City",
+   "line": "lor",
+   "releasedOn": "2026-10-16"
+  },
+  "riftbound-x-k-da-couture-collection": {
+   "id": 24943,
+   "slug": "riftbound-x-k-da-couture-collection",
+   "name": "Riftbound x K/DA: Couture Collection",
+   "line": "rb",
+   "releasedOn": "2026-11-11"
   }
  },
  "products": {
@@ -62,6 +90,70 @@
    "setSlug": "ue25bt-my-hero-academia-special-booster",
    "setName": "UE25BT: My Hero Academia Special Booster",
    "line": "ua"
+  },
+  "brightness-of-hope-booster-box": {
+   "slug": "brightness-of-hope-booster-box",
+   "name": "Brightness of Hope Booster Box",
+   "type": "Booster Box",
+   "setSlug": "brightness-of-hope",
+   "setName": "Brightness of Hope",
+   "line": "fw"
+  },
+  "brightness-of-hope-booster-box-case": {
+   "slug": "brightness-of-hope-booster-box-case",
+   "name": "Brightness of Hope Booster Box Case",
+   "type": "Case",
+   "setSlug": "brightness-of-hope",
+   "setName": "Brightness of Hope",
+   "line": "fw"
+  },
+  "distorted-reflection-alter-edition-booster-box": {
+   "slug": "distorted-reflection-alter-edition-booster-box",
+   "name": "Distorted Reflection Alter Edition Booster Box",
+   "type": "Booster Box",
+   "setSlug": "distorted-reflections-alter-edition",
+   "setName": "Distorted Reflections Alter Edition",
+   "line": "ga"
+  },
+  "distorted-reflection-alter-edition-booster-box-case": {
+   "slug": "distorted-reflection-alter-edition-booster-box-case",
+   "name": "Distorted Reflection Alter Edition Booster Box Case",
+   "type": "Case",
+   "setSlug": "distorted-reflections-alter-edition",
+   "setName": "Distorted Reflections Alter Edition",
+   "line": "ga"
+  },
+  "distorted-reflection-alter-edition-new-to-alter-bundle": {
+   "slug": "distorted-reflection-alter-edition-new-to-alter-bundle",
+   "name": "Distorted Reflection Alter Edition New-To-Alter Bundle",
+   "type": "Bundle",
+   "setSlug": "distorted-reflections-alter-edition",
+   "setName": "Distorted Reflections Alter Edition",
+   "line": "ga"
+  },
+  "disney-lorcana-hyperia-city-booster-box": {
+   "slug": "disney-lorcana-hyperia-city-booster-box",
+   "name": "Disney Lorcana: Hyperia City Booster Box",
+   "type": "Booster Box",
+   "setSlug": "hyperia-city",
+   "setName": "Hyperia City",
+   "line": "lor"
+  },
+  "disney-lorcana-hyperia-city-booster-box-case": {
+   "slug": "disney-lorcana-hyperia-city-booster-box-case",
+   "name": "Disney Lorcana: Hyperia City Booster Box Case",
+   "type": "Case",
+   "setSlug": "hyperia-city",
+   "setName": "Hyperia City",
+   "line": "lor"
+  },
+  "disney-lorcana-hyperia-city-gift-box-beast": {
+   "slug": "disney-lorcana-hyperia-city-gift-box-beast",
+   "name": "Disney Lorcana: Hyperia City Gift Box - Beast",
+   "type": "Collection",
+   "setSlug": "hyperia-city",
+   "setName": "Hyperia City",
+   "line": "lor"
   }
  }
 }
