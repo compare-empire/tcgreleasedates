@@ -7,4 +7,12 @@ module.exports = {
   poweredByHeader: false,
   trailingSlash: false,
   images: { unoptimized: true },
+  async redirects() {
+    return [
+      // The Vercel project alias tcgreleasedates.vercel.app 308s to https://tcgreleasedates.com (AEO audit, 2026-12-18: it served the whole
+      // site as a duplicate host). Only the project's own alias: deployment URLs keep serving, and /api/* is never redirected.
+      { source: "/", has: [{ type: "host", value: "tcgreleasedates\\.vercel\\.app" }], destination: "https://tcgreleasedates.com/", permanent: true },
+      { source: "/:path((?!api/).+)", has: [{ type: "host", value: "tcgreleasedates\\.vercel\\.app" }], destination: "https://tcgreleasedates.com/:path", permanent: true },
+    ];
+  },
 };
