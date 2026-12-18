@@ -154,6 +154,14 @@
    "setSlug": "hyperia-city",
    "setName": "Hyperia City",
    "line": "lor"
+  },
+  "future-card-buddyfight-disaster-force-booster-case": {
+   "slug": "future-card-buddyfight-disaster-force-booster-case",
+   "name": "Future Card Buddyfight – Disaster Force Booster Case",
+   "type": "Case",
+   "setSlug": "dz-tb03-future-card-buddyfight-disaster-force",
+   "setName": "DZ-TB03: Future Card Buddyfight - Disaster Force",
+   "line": "cfv"
   }
  }
 }
