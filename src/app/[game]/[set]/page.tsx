@@ -11,6 +11,7 @@ import { daysFrom, hasProductPage, isUpcoming } from "@/lib/window";
 import { longDate, plural } from "@/lib/format";
 import { MARKET_LABEL, type ReleaseSet } from "@/lib/types";
 import { SITE } from "@/lib/site";
+import { sealedTier } from "@/lib/sealed-rank";
 
 export const dynamicParams = false;
 export function generateStaticParams() {
@@ -81,6 +82,9 @@ export default function SetPage({ params }: { params: { game: string; set: strin
   const head = headlineProduct(s);
   const markets = [...new Set(s.products.flatMap(marketsOf))];
   const path = `/${g.slug}/${s.slug}`;
+  // Boxes and cases (owner, 2026-12-18): the case and the box lead the set's product list; everything else keeps the sync's order.
+  const lift = (t: string | null) => Math.min(2, sealedTier(t ?? ""));
+  const ordered = [...s.products].sort((a, b) => lift(a.type) - lift(b.type));
   return (
     <>
       <JsonLd
@@ -129,7 +133,7 @@ export default function SetPage({ params }: { params: { game: string; set: strin
       </p>
 
       <h2>{up ? `Where to pre-order ${s.name}` : `Where to buy ${s.name}`}</h2>
-      {s.products.map((p) => (
+      {ordered.map((p) => (
         <section className="prod" key={p.slug} id={p.slug}>
           {p.image ? <img src={p.image} alt={p.name} width={120} height={120} loading="lazy" /> : <div />}
           <div>

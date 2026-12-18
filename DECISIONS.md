@@ -30,3 +30,10 @@ through `components/SiteTakeover.tsx`, 16 Dec to 16 Jan 2027. No Tailwind here, 
 generated and scoped to `[data-tko-scope]`. Products from the static `/takeover.json` (the window's sealed products, most sellers
 first); each browser gets TCGplayer (market price in US$, never converted; sub id `trd-<market>-takeover-tcg`) or eBay (a tagged
 search, `trd-<market>-takeover-ebay`, no eBay price), 50/50. Off: `SITE_TAKEOVER_ON = false`.
+
+## 2026-12-18: Case and box first on set pages (owner: "boxes and cases everywhere")
+
+Owner, 2026-12-18: "yes we need boxes and cases everywhere please" (plan `/mnt/project-files/strategy/boxes-cases-plan-2026-12-18.md`, W8).
+A set page lists its case, then its box (booster box, display), then every other product in the sync's order (`sealedTier`,
+`src/lib/sealed-rank.ts`, a byte copy of the network's shared file). `Case` and `Booster Box Case` were already in `PAGE_TYPES`;
+a case page still needs 2+ sellers in one market to be indexable. No URL, title, sitemap or structured data change.
