@@ -58,6 +58,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               <Link href="/about" prefetch={false}>
                 How this site works
               </Link>
+              .{" "}
+              <Link href="/contact" prefetch={false}>
+                Contact
+              </Link>
               .
             </p>
             <p>Card game names and products belong to their publishers. This site is not affiliated with any of them.</p>
