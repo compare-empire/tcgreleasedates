@@ -37,3 +37,11 @@ Owner, 2026-12-18: "yes we need boxes and cases everywhere please" (plan `/mnt/p
 A set page lists its case, then its box (booster box, display), then every other product in the sync's order (`sealedTier`,
 `src/lib/sealed-rank.ts`, a byte copy of the network's shared file). `Case` and `Booster Box Case` were already in `PAGE_TYPES`;
 a case page still needs 2+ sellers in one market to be indexable. No URL, title, sitemap or structured data change.
+
+## 2026-12-18 — The takeover is TCGplayer only
+
+Owner, 18 Dec: "TCG player is our biggest lever … the pop-up ads should be more focused around TCG player." The takeover kit's arms
+were TCGplayer and eBay 50/50 (plus the holdout) from 16 Dec. Takeover tags 12-18 Dec across the network: TCGplayer tiles A$191.56 from
+14 orders against eBay tiles A$29.98 from 4; tile clicks per browser shown 16-18 Dec, Rift 3.5% against 1.4% and OP 3.2% against 2.6%.
+`SiteTakeover.tsx` now offers TCGplayer only. The holdout stays, so the pop-up's net effect stays readable; a browser that kept "ebay"
+is dealt again (`kitArm`). No Amazon, the Ad tag, the close lock and the window are unchanged.
