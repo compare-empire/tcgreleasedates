@@ -89,6 +89,25 @@ export default function ProductPage({ params }: { params: { game: string; set: s
   const setPath = `/${g.slug}/${s.slug}`;
   const path = `${setPath}/${p.slug}`;
   const others = productPages(s).filter((x) => x.slug !== p.slug);
+  // GEO (Bill, 18 Dec 2026: "set up for GEO properly"): one quotable sentence under the h1 (the cheapest open US row, the store's
+  // name and the day the data was built; never an eBay price, which this site never has) and the questions the page answers,
+  // shown as <details> and sent as FAQPage. No open US row, no sentence.
+  const usOpen = p.offers.filter((o) => o[4] === "US" && (o[2] & 3) !== 0).sort((a, b) => a[1] - b[1]);
+  const usBest = usOpen[0] ?? null;
+  const usSellerCount = new Set(usOpen.map((o) => o[0])).size;
+  const answer = usBest
+    ? `Cheapest ${up ? "pre-order" : "in-stock"} price for ${p.name} in the United States (checked ${longDate(today)}): ${money(usBest[1], "US")} at ${storeName(usBest[0])}${usSellerCount > 1 ? `, ${usSellerCount} sellers ${up ? "taking pre-orders" : "in stock"}` : ""}.`
+    : null;
+  const faq: { q: string; a: string }[] = [
+    {
+      q: `When ${up ? "does" : "did"} ${p.name} release?`,
+      a: s.releasedOn
+        ? `${up ? "It releases" : "It released"} on ${longDate(s.releasedOn)}, the date TCGplayer publishes for ${s.name}. A store's pre-order can ship a few days either side of it.`
+        : `No release date has been announced yet. We show TCGplayer's published date as soon as there is one, and never estimate it.`,
+    },
+    ...(answer ? [{ q: `Where is ${p.name} cheapest right now?`, a: answer }] : []),
+    { q: "Do these prices include shipping?", a: "No. Each price is the store's own item price in its own currency, before shipping. We never convert currencies and never show an eBay price." },
+  ];
   return (
     <>
       <JsonLd data={productJsonLd(p, `${SITE.url}${path}`, up)} />
@@ -105,6 +124,7 @@ export default function ProductPage({ params }: { params: { game: string; set: s
         <Link href={setPath} prefetch={false}>{s.name}</Link> › {p.type ?? "Product"}
       </div>
       <h1>{up ? `${p.name} pre-order: cheapest price` : `${p.name}: cheapest price in stock`}</h1>
+      {answer ? <p className="lede" data-answer="">{answer}</p> : null}
       <p className="lede">
         {up ? "Releases" : "Released"} {s.releasedOn ? longDate(s.releasedOn) : "on a date not announced yet"}. Every store we found
         {up ? " taking pre-orders" : " selling it"}, cheapest first, in your country&apos;s currency.
@@ -154,6 +174,14 @@ export default function ProductPage({ params }: { params: { game: string; set: s
           </ul>
         </>
       ) : null}
+      <h2>Questions</h2>
+      {faq.map((f) => (
+        <details key={f.q}>
+          <summary>{f.q}</summary>
+          <p>{f.a}</p>
+        </details>
+      ))}
+      <JsonLd data={{ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: faq.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })) }} />
       <p>
         <Link href={setPath} prefetch={false}>{s.name}: every product and its release date</Link>
       </p>
