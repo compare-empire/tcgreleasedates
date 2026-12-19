@@ -62,6 +62,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               <Link href="/contact" prefetch={false}>
                 Contact
               </Link>
+              .{" "}
+              <a href="https://riftcompare.com/giveaway" rel="nofollow noopener">
+                Giveaways
+              </a>
               .
             </p>
             <p>Card game names and products belong to their publishers. This site is not affiliated with any of them.</p>
