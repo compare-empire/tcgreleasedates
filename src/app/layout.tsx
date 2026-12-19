@@ -5,6 +5,7 @@ import Link from "next/link";
 import { Analytics } from "@vercel/analytics/react";
 import { MarketSelect, MARKET_SCRIPT } from "@/components/MarketSelect";
 import { ClickTracker } from "@/components/BuyLink";
+import { AccountHeaderLink, NoPopupsForPremium } from "@/components/Premium";
 import { SiteTakeover } from "@/components/SiteTakeover";
 import { SITE } from "@/lib/site";
 import { dataInfo, gamesWithPages } from "@/lib/data";
@@ -46,7 +47,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                 All games
               </Link>
             </nav>
-            <MarketSelect />
+            <span className="acct-tools">
+              <AccountHeaderLink />
+              <MarketSelect />
+            </span>
           </div>
         </header>
         <main className="wrap">{children}</main>
@@ -74,7 +78,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <ClickTracker />
         <Analytics />
         {/* The takeover pop-up (owner, 2026-12-16): browser only (SiteTakeover.tsx, lib/takeover-kit.ts). */}
-        <SiteTakeover />
+        <NoPopupsForPremium>
+          <SiteTakeover />
+        </NoPopupsForPremium>
       </body>
     </html>
   );
