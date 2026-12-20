@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { FromPrice, PriceTable } from "@/components/PriceTable";
 import { JsonLd, breadcrumbs } from "@/components/JsonLd";
-import { allArchivedProducts, archivedProduct, buildToday, gameOf, isSetIndexable, liveSets, productBySlug, productPages, storeName } from "@/lib/data";
+import { allArchivedProducts, archivedProduct, buildToday, gameOf, isProductIndexable, liveSets, productBySlug, productPages, storeName } from "@/lib/data";
 import { gameBySlug } from "@/lib/games";
 import { fromCents } from "@/lib/headline";
 import { daysFrom, isUpcoming, sellersIn } from "@/lib/window";
@@ -38,7 +38,7 @@ export function generateMetadata({ params }: { params: { game: string; set: stri
       us.length ? ` From ${money(us[0][1], "US")} in the US across ${sellersIn(p, "US")} sellers.` : ""
     } Compare every store${up ? " taking pre-orders" : ""}, cheapest first.`,
     alternates: { canonical: path },
-    robots: isSetIndexable(s) ? undefined : { index: false, follow: true },
+    robots: isProductIndexable(s) ? undefined : { index: false, follow: true },
   };
 }
 

@@ -47,6 +47,16 @@ export function hasProductPage(p: Pick<ReleaseProduct, "type" | "offers">): bool
   return !!p.type && PAGE_TYPES.has(p.type) && bestMarketSellers(p) >= 2;
 }
 
+/** Games with their own Compare Empire site (owner's card, 2026-12-20): Dex (pkm, pkj), MTG Compare, OP Compare, Lorcana,
+ *  RiftCompare, YGO, Gundam, Cyberpunk, SWUCompare, FabCompare. Their product pages here stay live for visitors but are
+ *  noindex and out of the sitemap, so two of our hosts never compete for one product. Set pages (the release news) stay. */
+export const DEDICATED_SITE_LINES: ReadonlySet<string> = new Set(["mtg", "pkm", "pkj", "op", "lor", "rb", "ygo", "gun", "cp", "swu", "fab"]);
+
+/** A product page is indexable when its set is and its game has no site of ours that prices the same product. */
+export function productIndexable(s: ReleaseSet, today: string): boolean {
+  return !DEDICATED_SITE_LINES.has(s.line) && setIndexable(s, today);
+}
+
 /** A set page is indexable while in the window and at least one of its products is priced by 2+ sellers in one market. */
 export function setIndexable(s: ReleaseSet, today: string): boolean {
   return inWindow(s, today) && s.products.some((p) => bestMarketSellers(p) >= 2);

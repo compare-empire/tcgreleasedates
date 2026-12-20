@@ -70,3 +70,16 @@ flagship sites ... can have those pop-up ads." Flagships (RiftCompare, DexCompar
   `&& ADS_ON`, every pop-up switch `&& POPUPS_ON` (`tests/traffic-gate.test.ts`). The gate only turns things off: a switch that
   is false stays false. Paid price rows, buy buttons and Premium are not ads here and are never gated.
 - The site switches on by itself at the first build after it crosses a line. Never hand-edit the JSON to force ads on.
+
+## 2026-12-20: Product pages of games with their own site of ours are noindex (owner's card)
+
+The shared-engine SEO check (20 Dec) found this site's product pages duplicate pages our own sites already rank: the same
+TCGplayer product, the same store prices, on two of our hosts (Riftbound, Pokémon, Magic above all). Google filters
+cross-domain duplicates and picks one, and it may not pick the site we want. The owner picked "Noindex copies, keep engines".
+
+`DEDICATED_SITE_LINES` (`src/lib/window.ts`): mtg, pkm, pkj, op, lor, rb, ygo, gun, cp, swu, fab. Their product pages stay
+live for visitors (no URL changes, nothing 404s) but are `noindex, follow` and out of the sitemap (`productIndexable`).
+Their set pages, the release news this site exists for, stay indexable. Games with no site of ours keep their product
+pages in Google. On 20 Dec's data: 103 product pages in the sitemap before, 36 after. TCG Prices did the same for its own
+copies the same day (tcgcompare #456). Pinned by `tests/window.test.ts` and `tests/sitemap.test.ts`. Merged after the
+December core update finished rolling out.
