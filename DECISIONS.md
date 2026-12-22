@@ -79,3 +79,16 @@ pages in its own time.
 - `.github/workflows/indexnow.yml`, daily after the release: every page of the live sitemap that was never sent, and the rest about once
   a week. Bing asks for changes, not the whole sitemap every day (DexCompare, 2026-11-08).
 - The key is public by design (`/indexnow.txt`). A refused ping fails the run, which emails the owner. `tests/indexnow.test.ts`.
+
+## 2026-12-22: subscribe to the calendar, choose your games, and a phone pass (owner: "our new sites we need opus to show some love to as well")
+
+A release calendar is worth most inside the reader's own calendar, so that is the reason to come back.
+
+- **`/calendar.ics` and `/<game>/calendar.ics`**: static feeds (`calendarFeed`), rebuilt by the daily release, offered as "Google Calendar" and
+  "Apple or Outlook" (`Subscribe.tsx`). An event keeps its id while its page keeps its URL, so a moved date moves. Undated sets are left out:
+  never invent a date. Event `calendar_subscribe`.
+- **Choose your games** on the home calendar (`GameFilter.tsx`): every release stays in the HTML, the choice is a style rule kept in this
+  browser (`trd:games`).
+- Long lists fold after 8 sets and 10 stores (`<details>`, still in the page for search engines). "In stock" is said once when it is true of
+  every row. TCGplayer's row carries the small Ad tag like eBay's.
+- Phones: the header no longer overlaps itself; each release shows its box photo; the home page is 6,500px tall, was 16,100.
