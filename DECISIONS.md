@@ -70,3 +70,12 @@ flagship sites ... can have those pop-up ads." Flagships (RiftCompare, DexCompar
   `&& ADS_ON`, every pop-up switch `&& POPUPS_ON` (`tests/traffic-gate.test.ts`). The gate only turns things off: a switch that
   is false stays false. Paid price rows, buy buttons and Premium are not ads here and are never gated.
 - The site switches on by itself at the first build after it crosses a line. Never hand-edit the JSON to force ads on.
+
+## 2026-12-22: Bing is told when a page changes (IndexNow)
+
+Bing's index also answers Yahoo, DuckDuckGo and Copilot. This site was the only one, with Rip the Box, that never pinged it, so Bing found new
+pages in its own time.
+
+- `.github/workflows/indexnow.yml`, daily after the release: every page of the live sitemap that was never sent, and the rest about once
+  a week. Bing asks for changes, not the whole sitemap every day (DexCompare, 2026-11-08).
+- The key is public by design (`/indexnow.txt`). A refused ping fails the run, which emails the owner. `tests/indexnow.test.ts`.
