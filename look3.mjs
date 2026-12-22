@@ -2,7 +2,7 @@
 import { chromium } from "playwright";
 import fs from "fs";
 const S = {
-  rift: { o: "https://riftcompare.com", lists: [["sealed", "/sealed", 'main a[href^="/sealed/"]'], ["card", "/browse", 'main a[href^="/card/"]']] },
+  rift: { o: "https://riftcompare.com", lists: [["sealed", "/sealed", 'main a[href^="/sealed/"]:not([href*="#"])'], ["card", "/browse", 'main a[href^="/card/"]']] },
   op: { o: "https://opcompare.app", lists: [["sealed", "/sealed", 'main a[href^="/sealed/"]'], ["card", "/browse", 'main a[href^="/card/"]']] },
   tcgp: { o: "https://tcgprices.app", lists: [["sealed", "/sealed/booster-boxes", "main a[data-qv]"]] },
   lorcana: { o: "https://lorcanacompare.com", lists: [["sealed", "/sealed", "main a[data-qv]"]] },
@@ -43,7 +43,8 @@ for (const [vp, opt] of Object.entries(VP)) for (const [name, path, tile] of sit
       const t = tiles.nth(n); await t.scrollIntoViewIfNeeded(); const before = page.url();
       await t.click({ timeout: 6000 }); await page.waitForTimeout(5000);
       const r = (R["tile" + n] = {});
-      if (page.url() !== before) { r.navigated = page.url(); await page.goBack(); await page.waitForTimeout(3000); continue; }
+      r.urlNow = page.url() !== before ? page.url() : null;
+      if (r.urlNow && !(await page.evaluate((D) => [...document.querySelectorAll(D)].some((e) => e.getBoundingClientRect().height > 100), DLG))) { r.navigated = true; await page.goBack(); await page.waitForTimeout(3000); continue; }
       await page.screenshot({ path: `out/${key}-${id}-${n}.jpg`, type: "jpeg", quality: 60 });
       Object.assign(r, await page.evaluate((D) => {
         const ds = [...document.querySelectorAll(D)].filter((e) => e.getBoundingClientRect().height > 100);
@@ -65,7 +66,7 @@ for (const [vp, opt] of Object.entries(VP)) for (const [name, path, tile] of sit
           text: c.innerText.replace(/\n+/g, " | ").slice(0, 500) };
       }, DLG));
       await page.keyboard.press("Escape"); await page.waitForTimeout(700);
-      if (await page.evaluate((D) => !!document.querySelector(D), DLG)) { await page.reload(); await page.waitForTimeout(4000); }
+      if (await page.evaluate((D) => !!document.querySelector(D), DLG)) { await page.goto(site.o + path); await page.waitForTimeout(4000); }
     }
   } catch (e) { R.err = String(e).slice(0, 300); }
   await ctx.close(); fs.writeFileSync(`out/report3-${key}.json`, JSON.stringify(report, null, 1));
