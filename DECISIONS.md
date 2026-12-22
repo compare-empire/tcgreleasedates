@@ -92,3 +92,8 @@ A release calendar is worth most inside the reader's own calendar, so that is th
 - Long lists fold after 8 sets and 10 stores (`<details>`, still in the page for search engines). "In stock" is said once when it is true of
   every row. TCGplayer's row carries the small Ad tag like eBay's.
 - Phones: the header no longer overlaps itself; each release shows its box photo; the home page is 6,500px tall, was 16,100.
+
+## 2026-12-22: Released the same day, on the owner's yes
+
+The owner asked for one urgent release of everything merged on 22 December ("When all pending tasks are done do an urgent deploys of all
+these changes"), rather than waiting for the next scheduled build. This entry is that release; no code changes with it.
