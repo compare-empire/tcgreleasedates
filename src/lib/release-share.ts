@@ -43,3 +43,24 @@ export function calendarFile(name: string, day: string, path: string, now = new 
     "URL:" + url, "TRANSP:TRANSPARENT", "END:VEVENT", "END:VCALENDAR", "",
   ].map(fold).join("\r\n");
 }
+
+export interface FeedEvent { name: string; day: string | null; path: string }
+
+/** One calendar of many releases, for a calendar app to subscribe to (/calendar.ics, /<game>/calendar.ics). An event keeps its id
+ *  for as long as its page keeps its URL, so a moved date moves in the reader's calendar instead of appearing twice. */
+export function calendarFeed(title: string, events: readonly FeedEvent[], now = new Date()) {
+  const vevents = events
+    .filter((e) => scheduled(e.day))
+    .map((e) => calendarFile(e.name, e.day!, e.path, now).replace(/^[\s\S]*?(BEGIN:VEVENT[\s\S]*END:VEVENT\r\n)[\s\S]*$/, "$1"));
+  return (
+    ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//TCG Release Dates//Releases//EN", "METHOD:PUBLISH", "X-WR-CALNAME:" + escapeText(title), "REFRESH-INTERVAL;VALUE=DURATION:P1D", "X-PUBLISHED-TTL:P1D"]
+      .map(fold)
+      .join("\r\n") + "\r\n" + vevents.join("") + "END:VCALENDAR\r\n"
+  );
+}
+
+/** The links that subscribe a calendar app to a feed: webcal for Apple and Outlook, Google's own add-by-URL page. */
+export function subscribeLinks(feedPath: string) {
+  const webcal = "webcal://" + SITE.domain + feedPath;
+  return { webcal, google: "https://calendar.google.com/calendar/render?cid=" + encodeURIComponent(webcal) };
+}

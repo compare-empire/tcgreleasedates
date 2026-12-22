@@ -35,7 +35,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <header className="top">
           <div className="wrap">
             <Link href="/" prefetch={false} className="brand">
-              <i aria-hidden>TRD</i>TCG Release Dates
+              <i aria-hidden>TRD</i><span>TCG Release Dates</span>
             </Link>
             <nav className="main" aria-label="Games">
               {top.map((g) => (

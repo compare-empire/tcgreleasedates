@@ -150,11 +150,11 @@ export default function ProductPage({ params }: { params: { game: string; set: s
         ) : null}
       </dl>
       <ReleaseShare name={p.name} path={path} day={up ? s.releasedOn : null} />
-      <section className="prod">
-        {p.image ? <img src={p.image} alt={p.name} width={120} height={120} /> : <div />}
+      <section className="prod lead">
+        {p.image ? <img src={p.image} alt={p.name} width={200} height={200} /> : <div />}
         <div>
           <h2 style={{ marginTop: 0 }}>{up ? "Where to pre-order it" : "Where to buy it"}</h2>
-          <PriceTable product={p} ebayQuery={`${g.ebay} ${s.name} ${p.type ?? ""}`.trim()} placement="product" limit={30} />
+          <PriceTable product={p} ebayQuery={`${g.ebay} ${s.name} ${p.type ?? ""}`.trim()} placement="product" limit={10} />
         </div>
       </section>
       <p className="note">
