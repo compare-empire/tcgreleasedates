@@ -3,6 +3,8 @@ import { chromium } from "playwright";
 import fs from "fs";
 const S = {
   rift: { o: "https://riftcompare.com", lists: [["sealed", "/sealed", 'main a[href^="/sealed/"]:not([href*="#"])'], ["card", "/browse", 'main a[href^="/card/"]']] },
+  dex: { o: "https://dexcompare.io", lists: [["sealed", "/us/sealed", "main a[data-qv]"]] },
+  mtg: { o: "https://mtgcompare.app", lists: [["sealed", "/us/sealed", "main a[data-qv]"]] },
   op: { o: "https://opcompare.app", lists: [["sealed", "/sealed", 'main a[href^="/sealed/"]'], ["card", "/browse", 'main a[href^="/card/"]']] },
   tcgp: { o: "https://tcgprices.app", lists: [["sealed", "/sealed/booster-boxes", "main a[data-qv]"]] },
   lorcana: { o: "https://lorcanacompare.com", lists: [["sealed", "/sealed", "main a[data-qv]"]] },
@@ -41,14 +43,14 @@ for (const [vp, opt] of Object.entries(VP)) for (const [name, path, tile] of sit
     for (const n of [0, 3]) {
       if (n >= R.tiles) continue;
       const t = tiles.nth(n); await t.scrollIntoViewIfNeeded(); const before = page.url();
-      await t.click({ timeout: 6000 }); await page.waitForTimeout(5000);
+      await t.click({ timeout: 6000 }); await page.waitForTimeout(6500);
       const r = (R["tile" + n] = {});
       r.urlNow = page.url() !== before ? page.url() : null;
       if (r.urlNow && !(await page.evaluate((D) => [...document.querySelectorAll(D)].some((e) => e.getBoundingClientRect().height > 100), DLG))) { r.navigated = true; await page.goBack(); await page.waitForTimeout(3000); continue; }
       await page.screenshot({ path: `out/${key}-${id}-${n}.jpg`, type: "jpeg", quality: 60 });
       Object.assign(r, await page.evaluate((D) => {
         const ds = [...document.querySelectorAll(D)].filter((e) => e.getBoundingClientRect().height > 100);
-        const c = ds[ds.length - 1]; if (!c) return { noDialog: true };
+        if (!ds.length) return { noDialog: true }; const top = ds[ds.length - 1]; const c = { querySelectorAll: (q) => ds.flatMap((d) => [...d.querySelectorAll(q)]), getAttribute: (k) => top.getAttribute(k), getBoundingClientRect: () => top.getBoundingClientRect(), innerText: ds.map((d) => d.innerText).join(" ") };
         const W = innerWidth, H = innerHeight;
         const whole = (e) => { const q = e.getBoundingClientRect(); if (q.width < 30 || q.height < 16) return null; const inside = q.top >= 0 && q.left >= 0 && q.bottom <= H + 0.5 && q.right <= W + 0.5;
           const hit = (x, y) => { const h = document.elementFromPoint(x, y); return !!h && (e.contains(h) || h.contains(e) && h.closest("a,button") === e); };
