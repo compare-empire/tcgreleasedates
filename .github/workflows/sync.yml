@@ -35,6 +35,10 @@ jobs:
         run: npx tsx scripts/sync.ts
         env:
           TCGPRICES_DIR: tcgprices-data
+      # Never fatal: the prices are right without it.
+      - name: Take out photos TCGplayer does not have yet
+        continue-on-error: true
+        run: npx tsx scripts/check-photos.ts
       - run: npm test
       - name: Commit
         run: |

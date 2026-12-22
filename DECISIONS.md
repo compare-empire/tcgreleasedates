@@ -97,3 +97,21 @@ A release calendar is worth most inside the reader's own calendar, so that is th
 
 The owner asked for one urgent release of everything merged on 22 December ("When all pending tasks are done do an urgent deploys of all
 these changes"), rather than waiting for the next scheduled build. This entry is that release; no code changes with it.
+
+## 2026-12-22: A link shows the product and its date
+
+Reddit, Discord, X and iMessage draw a picture beside a link. Ours had none, on any page. The posts that brought the network's most
+real visitors this autumn were lists and galleries with pictures, and a release date is what people share most, so every page has one.
+
+- `src/lib/link-picture.tsx`: a set shows its box, its date and today's cheapest US price, dated; the home page, a game and a month
+  show up to four releases in a row (`pickReleases`: those with a photo and the biggest games first). A product's link is TCGplayer's
+  own large photo of it. A set TCGplayer has no photo of yet shows its release day as the calendar draws it.
+- **Drawn once, at the daily build** (`opengraph-image.tsx` with `generateStaticParams` and `dynamicParams = false`): 134 static files,
+  no image server, nothing drawn on request (owner, 14 October: share images are fixed, or held a day or more).
+- **The right product leads.** Drawing them showed that two sets were known by the wrong box, on every page that names one price: Star
+  Trek by its collector boosters ($370, not the $104 play box) and OP18 by a double pack display three sellers list, not the booster
+  box 128 do. `headlineProduct` now takes the one most sellers price, and the photo is always that same product's.
+- **No broken photos.** TCGplayer lists a photo for some products before it has one, and the address answers 403 (8 of 266 today, mostly
+  cases of Magic's next two sets). `scripts/check-photos.ts` asks for each once, after the daily sync, and takes the missing ones out;
+  it is never fatal, and it changes nothing if a third are refused.
+- All 134 were drawn with the real photos and looked at before this shipped. `tests/link-pictures.test.ts`.

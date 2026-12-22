@@ -36,3 +36,6 @@ export function monthFromSlug(slug: string): { label: string; prefix: string } |
 export function plural(n: number, one: string, many = `${one}s`): string {
   return `${n} ${n === 1 ? one : many}`;
 }
+
+/** TCGplayer's photo at another size of its own: "400w", "in_1000x1000". */
+export const photoAt = (image: string, size: string) => image.replace(/_\d+w\.jpg$/, `_${size}.jpg`);
