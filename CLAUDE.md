@@ -15,7 +15,8 @@ Compare Empire sister sites' data. Read `README.md`, then `DECISIONS.md`. It is 
   pages) without the owner.
 - **URLs never 404 once live**: `data/archive.json` keeps every set and product page that left; they render noindex.
 - **Static only**: `generateStaticParams` + `dynamicParams = false`, no `revalidate`, no request reads, `prefetch={false}`
-  (`tests/cost-rules.test.ts`).
+  (`tests/cost-rules.test.ts`). A link's own picture (what Reddit, Discord and X draw) is a static file too, drawn once at the daily
+  build from TCGplayer's photos (`src/lib/link-picture.tsx`, `tests/link-pictures.test.ts`), never on request.
 - **Links**: buy links go straight to the store, TCGplayer or eBay with our tags (`src/lib/affiliate.ts`). A page
   carries at most ONE link to another Compare Empire site, in the footer. This site is on the trading-card side.
 
