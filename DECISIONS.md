@@ -115,3 +115,17 @@ real visitors this autumn were lists and galleries with pictures, and a release 
   cases of Magic's next two sets). `scripts/check-photos.ts` asks for each once, after the daily sync, and takes the missing ones out;
   it is never fatal, and it changes nothing if a third are refused.
 - All 134 were drawn with the real photos and looked at before this shipped. `tests/link-pictures.test.ts`.
+
+## 2026-12-20: Product pages of games with their own site of ours are noindex (owner's card)
+
+The shared-engine SEO check (20 Dec) found this site's product pages duplicate pages our own sites already rank: the same
+TCGplayer product, the same store prices, on two of our hosts (Riftbound, Pokémon, Magic above all). Google filters
+cross-domain duplicates and picks one, and it may not pick the site we want. The owner picked "Noindex copies, keep engines".
+
+`DEDICATED_SITE_LINES` (`src/lib/window.ts`): mtg, pkm, pkj, op, lor, rb, cp, swu, fab. Yu-Gi-Oh! and Gundam were taken off
+before merging (owner's card, 2026-12-23): their own sites get about one Google impression a day, so their pages here stay indexable. Their product pages stay
+live for visitors (no URL changes, nothing 404s) but are `noindex, follow` and out of the sitemap (`productIndexable`).
+Their set pages, the release news this site exists for, stay indexable. Games with no site of ours keep their product
+pages in Google. On 23 Dec's data: 109 product pages in the sitemap before, 45 after. TCG Prices did the same for its own
+copies the same day (tcgcompare #456). Pinned by `tests/window.test.ts` and `tests/sitemap.test.ts`. Merged after the
+December core update finished rolling out.

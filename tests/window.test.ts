@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { growArchive, hasProductPage, inWindow, isUpcoming, setIndexable } from "../src/lib/window";
+import { DEDICATED_SITE_LINES, growArchive, hasProductPage, inWindow, isUpcoming, productIndexable, setIndexable } from "../src/lib/window";
 import type { OfferRow, ReleaseSet } from "../src/lib/types";
 
 const offer = (src: string, cents: number, flags = 2, mk: OfferRow[4] = "US"): OfferRow => [src, cents, flags, `https://x/${src}`, mk];
@@ -54,4 +54,14 @@ test("the archive keeps every URL that leaves the site, and frees one that comes
   const dropped = growArchive({ sets: {}, products: {} }, [set()], [thin]);
   assert.equal(dropped.sets["s"], undefined);
   assert.ok(dropped.products["s-box"], "a product page that lost its second seller keeps its URL");
+});
+
+test("product pages of games with their own site of ours are noindex; their set pages stay (owner's card, 2026-12-20)", () => {
+  for (const line of ["mtg", "pkm", "pkj", "op", "lor", "rb", "cp", "swu", "fab"]) {
+    assert.ok(DEDICATED_SITE_LINES.has(line), line);
+    assert.equal(setIndexable(set({ line }), "2026-12-04"), true, line);
+    assert.equal(productIndexable(set({ line }), "2026-12-04"), false, line);
+  }
+  for (const line of ["ygo", "gun", "ua", "fw", "dg", "ws", "ga"]) assert.equal(productIndexable(set({ line }), "2026-12-04"), true, line);
+  assert.equal(productIndexable(set({ line: "ws", releasedOn: "2026-09-01", upcoming: false }), "2026-12-04"), false, "a set out of the window");
 });

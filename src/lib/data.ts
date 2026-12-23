@@ -3,7 +3,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { GAMES, gameById, type Game } from "./games";
-import { hasProductPage, inWindow, isUpcoming, setIndexable, todayIso } from "./window";
+import { hasProductPage, inWindow, isUpcoming, productIndexable, setIndexable, todayIso } from "./window";
 import type { Archive, Market, ReleaseData, ReleaseProduct, ReleaseSet } from "./types";
 import { MARKETS } from "./types";
 
@@ -47,6 +47,7 @@ export const allArchivedSets = () => Object.values(load().archive.sets);
 export const allArchivedProducts = () => Object.values(load().archive.products);
 
 export const isSetIndexable = (s: ReleaseSet) => setIndexable(s, buildToday());
+export const isProductIndexable = (s: ReleaseSet) => productIndexable(s, buildToday());
 
 /** Games with a page: any game that has (or once had) a set here, so a game URL never 404s once it existed. */
 export function gamesWithPages(): Game[] {
