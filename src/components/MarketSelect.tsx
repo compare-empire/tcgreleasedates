@@ -27,7 +27,7 @@ export function MarketSelect() {
       >
         {MARKETS.map((m) => (
           <option key={m} value={m}>
-            {MARKET_LABEL[m]}
+            {m === "US" || m === "UK" || m === "EU" ? m : MARKET_LABEL[m]}
           </option>
         ))}
       </select>

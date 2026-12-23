@@ -48,6 +48,69 @@
    "name": "Riftbound x K/DA: Couture Collection",
    "line": "rb",
    "releasedOn": "2026-11-11"
+  },
+  "radiance": {
+   "id": 24819,
+   "slug": "radiance",
+   "name": "Radiance",
+   "line": "rb",
+   "releasedOn": "2026-10-23"
+  },
+  "rascal-does-not-dream-of-santa-claus": {
+   "id": 24737,
+   "slug": "rascal-does-not-dream-of-santa-claus",
+   "name": "Rascal Does Not Dream of Santa Claus",
+   "line": "ws",
+   "releasedOn": "2026-10-23"
+  },
+  "sd14-live-start-deck-shirakami-fubuki": {
+   "id": 24755,
+   "slug": "sd14-live-start-deck-shirakami-fubuki",
+   "name": "SD14: Live Start Deck: Shirakami Fubuki",
+   "line": "holo",
+   "releasedOn": "2026-10-23"
+  },
+  "sd15-live-start-deck-juufuutei-raden": {
+   "id": 24756,
+   "slug": "sd15-live-start-deck-juufuutei-raden",
+   "name": "SD15: Live Start Deck: Juufuutei Raden",
+   "line": "holo",
+   "releasedOn": "2026-10-23"
+  },
+  "sd16-live-start-deck-sakura-miko": {
+   "id": 24757,
+   "slug": "sd16-live-start-deck-sakura-miko",
+   "name": "SD16: Live Start Deck: Sakura Miko",
+   "line": "holo",
+   "releasedOn": "2026-10-23"
+  },
+  "sd17-live-start-deck-hoshimachi-suisei": {
+   "id": 24758,
+   "slug": "sd17-live-start-deck-hoshimachi-suisei",
+   "name": "SD17: Live Start Deck: Hoshimachi Suisei",
+   "line": "holo",
+   "releasedOn": "2026-10-23"
+  },
+  "sd18-live-start-deck-mori-calliope": {
+   "id": 24759,
+   "slug": "sd18-live-start-deck-mori-calliope",
+   "name": "SD18: Live Start Deck: Mori Calliope",
+   "line": "holo",
+   "releasedOn": "2026-10-23"
+  },
+  "sd19-live-start-deck-oozora-subaru": {
+   "id": 24760,
+   "slug": "sd19-live-start-deck-oozora-subaru",
+   "name": "SD19: Live Start Deck: Oozora Subaru",
+   "line": "holo",
+   "releasedOn": "2026-10-23"
+  },
+  "up01bt-goddess-of-victory-nikke-precious-booster": {
+   "id": 24743,
+   "slug": "up01bt-goddess-of-victory-nikke-precious-booster",
+   "name": "UP01BT: GODDESS OF VICTORY: NIKKE Precious Booster",
+   "line": "ua",
+   "releasedOn": "2026-10-23"
   }
  },
  "products": {
@@ -163,13 +226,69 @@
    "setName": "DZ-TB03: Future Card Buddyfight - Disaster Force",
    "line": "cfv"
   },
-  "rubeusdramon-starter-deck-display": {
-   "slug": "rubeusdramon-starter-deck-display",
-   "name": "Rubeusdramon Starter Deck Display",
+  "radiance-booster-display": {
+   "slug": "radiance-booster-display",
+   "name": "Radiance - Booster Display",
+   "type": "Booster Box",
+   "setSlug": "radiance",
+   "setName": "Radiance",
+   "line": "rb"
+  },
+  "radiance-booster-display-case": {
+   "slug": "radiance-booster-display-case",
+   "name": "Radiance - Booster Display Case",
+   "type": "Case",
+   "setSlug": "radiance",
+   "setName": "Radiance",
+   "line": "rb"
+  },
+  "radiance-pre-rift-kit": {
+   "slug": "radiance-pre-rift-kit",
+   "name": "Radiance - Pre-Rift Kit",
+   "type": "Collection",
+   "setSlug": "radiance",
+   "setName": "Radiance",
+   "line": "rb"
+  },
+  "radiance-showdown-decks-evelynn-vs-seraphine-display": {
+   "slug": "radiance-showdown-decks-evelynn-vs-seraphine-display",
+   "name": "Radiance - Showdown Decks: Evelynn vs Seraphine Display",
    "type": "Deck Display",
-   "setSlug": "starter-deck-25-rubeusdramon",
-   "setName": "Starter Deck 25: Rubeusdramon",
-   "line": "dg"
+   "setSlug": "radiance",
+   "setName": "Radiance",
+   "line": "rb"
+  },
+  "radiance-vault-bundle": {
+   "slug": "radiance-vault-bundle",
+   "name": "Radiance - Vault Bundle",
+   "type": "Bundle",
+   "setSlug": "radiance",
+   "setName": "Radiance",
+   "line": "rb"
+  },
+  "radiance-vault-bundle-case": {
+   "slug": "radiance-vault-bundle-case",
+   "name": "Radiance - Vault Bundle Case",
+   "type": "Case",
+   "setSlug": "radiance",
+   "setName": "Radiance",
+   "line": "rb"
+  },
+  "rascal-does-not-dream-of-santa-claus-booster-box": {
+   "slug": "rascal-does-not-dream-of-santa-claus-booster-box",
+   "name": "Rascal Does Not Dream of Santa Claus Booster Box",
+   "type": "Booster Box",
+   "setSlug": "rascal-does-not-dream-of-santa-claus",
+   "setName": "Rascal Does Not Dream of Santa Claus",
+   "line": "ws"
+  },
+  "goddess-of-victory-nikke-precious-booster-box": {
+   "slug": "goddess-of-victory-nikke-precious-booster-box",
+   "name": "GODDESS OF VICTORY: NIKKE Precious Booster Box",
+   "type": "Booster Box",
+   "setSlug": "up01bt-goddess-of-victory-nikke-precious-booster",
+   "setName": "UP01BT: GODDESS OF VICTORY: NIKKE Precious Booster",
+   "line": "ua"
   }
  }
 }

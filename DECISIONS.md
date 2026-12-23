@@ -71,15 +71,61 @@ flagship sites ... can have those pop-up ads." Flagships (RiftCompare, DexCompar
   is false stays false. Paid price rows, buy buttons and Premium are not ads here and are never gated.
 - The site switches on by itself at the first build after it crosses a line. Never hand-edit the JSON to force ads on.
 
+## 2026-12-22: Bing is told when a page changes (IndexNow)
+
+Bing's index also answers Yahoo, DuckDuckGo and Copilot. This site was the only one, with Rip the Box, that never pinged it, so Bing found new
+pages in its own time.
+
+- `.github/workflows/indexnow.yml`, daily after the release: every page of the live sitemap that was never sent, and the rest about once
+  a week. Bing asks for changes, not the whole sitemap every day (DexCompare, 2026-11-08).
+- The key is public by design (`/indexnow.txt`). A refused ping fails the run, which emails the owner. `tests/indexnow.test.ts`.
+
+## 2026-12-22: subscribe to the calendar, choose your games, and a phone pass (owner: "our new sites we need opus to show some love to as well")
+
+A release calendar is worth most inside the reader's own calendar, so that is the reason to come back.
+
+- **`/calendar.ics` and `/<game>/calendar.ics`**: static feeds (`calendarFeed`), rebuilt by the daily release, offered as "Google Calendar" and
+  "Apple or Outlook" (`Subscribe.tsx`). An event keeps its id while its page keeps its URL, so a moved date moves. Undated sets are left out:
+  never invent a date. Event `calendar_subscribe`.
+- **Choose your games** on the home calendar (`GameFilter.tsx`): every release stays in the HTML, the choice is a style rule kept in this
+  browser (`trd:games`).
+- Long lists fold after 8 sets and 10 stores (`<details>`, still in the page for search engines). "In stock" is said once when it is true of
+  every row. TCGplayer's row carries the small Ad tag like eBay's.
+- Phones: the header no longer overlaps itself; each release shows its box photo; the home page is 6,500px tall, was 16,100.
+
+## 2026-12-22: Released the same day, on the owner's yes
+
+The owner asked for one urgent release of everything merged on 22 December ("When all pending tasks are done do an urgent deploys of all
+these changes"), rather than waiting for the next scheduled build. This entry is that release; no code changes with it.
+
+## 2026-12-22: A link shows the product and its date
+
+Reddit, Discord, X and iMessage draw a picture beside a link. Ours had none, on any page. The posts that brought the network's most
+real visitors this autumn were lists and galleries with pictures, and a release date is what people share most, so every page has one.
+
+- `src/lib/link-picture.tsx`: a set shows its box, its date and today's cheapest US price, dated; the home page, a game and a month
+  show up to four releases in a row (`pickReleases`: those with a photo and the biggest games first). A product's link is TCGplayer's
+  own large photo of it. A set TCGplayer has no photo of yet shows its release day as the calendar draws it.
+- **Drawn once, at the daily build** (`opengraph-image.tsx` with `generateStaticParams` and `dynamicParams = false`): 134 static files,
+  no image server, nothing drawn on request (owner, 14 October: share images are fixed, or held a day or more).
+- **The right product leads.** Drawing them showed that two sets were known by the wrong box, on every page that names one price: Star
+  Trek by its collector boosters ($370, not the $104 play box) and OP18 by a double pack display three sellers list, not the booster
+  box 128 do. `headlineProduct` now takes the one most sellers price, and the photo is always that same product's.
+- **No broken photos.** TCGplayer lists a photo for some products before it has one, and the address answers 403 (8 of 266 today, mostly
+  cases of Magic's next two sets). `scripts/check-photos.ts` asks for each once, after the daily sync, and takes the missing ones out;
+  it is never fatal, and it changes nothing if a third are refused.
+- All 134 were drawn with the real photos and looked at before this shipped. `tests/link-pictures.test.ts`.
+
 ## 2026-12-20: Product pages of games with their own site of ours are noindex (owner's card)
 
 The shared-engine SEO check (20 Dec) found this site's product pages duplicate pages our own sites already rank: the same
 TCGplayer product, the same store prices, on two of our hosts (Riftbound, Pokémon, Magic above all). Google filters
 cross-domain duplicates and picks one, and it may not pick the site we want. The owner picked "Noindex copies, keep engines".
 
-`DEDICATED_SITE_LINES` (`src/lib/window.ts`): mtg, pkm, pkj, op, lor, rb, ygo, gun, cp, swu, fab. Their product pages stay
+`DEDICATED_SITE_LINES` (`src/lib/window.ts`): mtg, pkm, pkj, op, lor, rb, cp, swu, fab. Yu-Gi-Oh! and Gundam were taken off
+before merging (owner's card, 2026-12-23): their own sites get about one Google impression a day, so their pages here stay indexable. Their product pages stay
 live for visitors (no URL changes, nothing 404s) but are `noindex, follow` and out of the sitemap (`productIndexable`).
 Their set pages, the release news this site exists for, stay indexable. Games with no site of ours keep their product
-pages in Google. On 20 Dec's data: 103 product pages in the sitemap before, 36 after. TCG Prices did the same for its own
+pages in Google. On 23 Dec's data: 109 product pages in the sitemap before, 45 after. TCG Prices did the same for its own
 copies the same day (tcgcompare #456). Pinned by `tests/window.test.ts` and `tests/sitemap.test.ts`. Merged after the
 December core update finished rolling out.

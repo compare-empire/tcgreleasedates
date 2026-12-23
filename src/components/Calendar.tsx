@@ -19,7 +19,19 @@ function when(s: ReleaseSet, today: string): string {
 }
 
 /** The release list: one ruled line per set, its date hanging on the left. `byMonth` adds month headings. */
-export function Calendar({ sets, today, byMonth = false, showGame = true }: { sets: ReleaseSet[]; today: string; byMonth?: boolean; showGame?: boolean }) {
+export function Calendar({ sets, today, byMonth = false, showGame = true, limit }: { sets: ReleaseSet[]; today: string; byMonth?: boolean; showGame?: boolean; limit?: number }) {
+  // A long list folds after `limit` rows; the rest stay in the page (and in Google's copy) behind one tap.
+  if (limit && sets.length > limit + 2) {
+    return (
+      <>
+        <Calendar sets={sets.slice(0, limit)} today={today} byMonth={byMonth} showGame={showGame} />
+        <details className="fold">
+          <summary>Show {sets.length - limit} more</summary>
+          <Calendar sets={sets.slice(limit)} today={today} byMonth={byMonth} showGame={showGame} />
+        </details>
+      </>
+    );
+  }
   const groups: { label: string | null; sets: ReleaseSet[] }[] = [];
   for (const s of sets) {
     const label = byMonth ? (s.releasedOn ? `${MONTH[Number(s.releasedOn.slice(5, 7)) - 1]} ${s.releasedOn.slice(0, 4)}` : "Date not announced") : null;
@@ -46,8 +58,9 @@ export function Calendar({ sets, today, byMonth = false, showGame = true }: { se
             {g.sets.map((s) => {
               const game = gameOf(s);
               const head = headlineProduct(s);
+              const photo = head.image ?? s.products.find((p) => p.image)?.image;
               return (
-                <li key={s.slug}>
+                <li key={s.slug} data-g={game.id}>
                   <div className={s.releasedOn ? "day" : "day tba"}>
                     {s.releasedOn ? (
                       <>
@@ -60,6 +73,9 @@ export function Calendar({ sets, today, byMonth = false, showGame = true }: { se
                       <b>TBA</b>
                     )}
                   </div>
+                  <span className="shot" aria-hidden>
+                    {photo ? <img src={photo} alt="" width={64} height={64} loading="lazy" /> : null}
+                  </span>
                   <div className="what">
                     <Link className="t" href={`/${game.slug}/${s.slug}`} prefetch={false}>
                       {s.name}
@@ -71,7 +87,7 @@ export function Calendar({ sets, today, byMonth = false, showGame = true }: { se
                         </Link>
                       ) : null}
                       <span>{when(s, today)}</span>
-                      <span>· {plural(s.products.length, "product")}</span>
+                      <span className="cnt">· {plural(s.products.length, "product")}</span>
                     </div>
                   </div>
                   <div className="price">

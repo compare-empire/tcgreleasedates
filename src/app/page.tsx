@@ -1,5 +1,7 @@
 import Link from "next/link";
 import type { Metadata } from "next";
+import { GameFilter } from "@/components/GameFilter";
+import { Subscribe } from "@/components/Subscribe";
 import { Calendar } from "@/components/Calendar";
 import { FromPrice } from "@/components/PriceTable";
 import { fromCents, headlineProduct } from "@/lib/headline";
@@ -28,6 +30,9 @@ export default function Home() {
     .filter((s) => BIG.includes(s.line) && hasProductPage(headlineProduct(s)) && Boolean(headlineProduct(s).image))
     .filter((s, i, all) => all.findIndex((x) => x.line === s.line) === i)
     .slice(0, 4);
+  // The filter offers only games with a set on this page, the biggest games first.
+  const count = (id: string) => [...up, ...out].filter((s) => s.line === id).length;
+  const filterGames = games.filter((g) => count(g.id)).sort((a, b) => (BIG.includes(b.id) ? 100 - BIG.indexOf(b.id) : 0) - (BIG.includes(a.id) ? 100 - BIG.indexOf(a.id) : 0) || count(b.id) - count(a.id)).map((g) => ({ id: g.id, short: g.short }));
   return (
     <>
       <JsonLd
@@ -41,8 +46,7 @@ export default function Home() {
       />
       <h1>TCG release dates and pre-order prices</h1>
       <p className="lede">
-        Every upcoming sealed release across {games.length} card games, with the cheapest store to pre-order each one in your
-        country. {up.length} sets are coming up and {out.length} came out in the last 60 days.
+        {up.length} sets coming up across {games.length} card games, with the cheapest store to pre-order each one in your country.
       </p>
       {big.length ? (
         <>
@@ -67,19 +71,23 @@ export default function Home() {
           </div>
         </>
       ) : null}
-      <h2>Browse by game</h2>
-      <div className="games" id="games">
+      <h2>Coming soon</h2>
+      <GameFilter games={filterGames} />
+      <div id="releases">
+        <Calendar sets={up} today={today} byMonth />
+        <Subscribe feed="/calendar.ics" what="every release date" />
+        <h2>Just released</h2>
+        <p className="muted">Out in the last 60 days, newest first. Prices often fall once a set is in stock.</p>
+        <Calendar sets={out} today={today} limit={8} />
+      </div>
+      <h2 id="games">Every game</h2>
+      <div className="games">
         {games.map((g) => (
           <Link key={g.slug} href={`/${g.slug}`} prefetch={false}>
             {g.short} <span className="muted">{setsOfGame(g).length}</span>
           </Link>
         ))}
       </div>
-      <h2>Coming soon</h2>
-      <Calendar sets={up} today={today} byMonth />
-      <h2>Just released</h2>
-      <p className="muted">Sets released in the last 60 days, newest first. Pre-order prices often fall once a set is in stock.</p>
-      <Calendar sets={out} today={today} />
     </>
   );
 }

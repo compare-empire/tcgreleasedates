@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
+import { Subscribe } from "@/components/Subscribe";
 import { Calendar } from "@/components/Calendar";
 import { JsonLd, breadcrumbs } from "@/components/JsonLd";
 import { allArchivedSets, buildToday, gamesWithPages, setsOfGame } from "@/lib/data";
@@ -63,18 +64,19 @@ export default function GamePage({ params }: { params: { game: string } }) {
         <>
           <h2>Upcoming {g.short} releases</h2>
           <Calendar sets={up} today={today} showGame={false} />
+          <Subscribe feed={`/${g.slug}/calendar.ics`} what={`${g.short} release dates`} />
         </>
       ) : null}
       {out.length ? (
         <>
           <h2>Recently released</h2>
-          <Calendar sets={out} today={today} showGame={false} />
+          <Calendar sets={out} today={today} showGame={false} limit={8} />
         </>
       ) : null}
       {past.length ? (
         <>
           <h2>Earlier releases</h2>
-          <ul>
+          <ul className="plainlist">
             {past.map((s) => (
               <li key={s.slug}>
                 <Link href={`/${g.slug}/${s.slug}`} prefetch={false}>

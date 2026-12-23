@@ -34,17 +34,21 @@ function MarketRows({ m, product, ebayQuery, placement, limit, moreHref }: { m: 
   const ebay = ebaySearchUrl(ebayQuery, m, sub);
   const ordered = [...(tcg ? [tcg] : []), ...stores];
   const head = ordered.slice(0, limit);
-  const rest = ordered.length - head.length;
+  const rest = ordered.slice(limit);
+  // When every seller has it in the same state, say so once instead of on every row.
+  const states = new Set(live.map((o) => status(o[2]).text));
+  const same = states.size === 1 ? [...states][0] : null;
   const row = (o: (typeof rows)[number], i: number) => {
     const s = status(o[2]);
     const paid = o[0] === "tcgplayer";
     return (
-      <li key={`${o[0]}-${i}`} className="row">
+      <li key={`${o[0]}-${i}`} className={same ? "row plain" : "row"}>
         <span className="who">
           {storeName(o[0])}
-          {o[1] === lowest && (o[2] & 3) !== 0 ? <span className="low">Lowest price</span> : null}
+          {paid ? <span className="ad">Ad</span> : null}
+          {o === live[0] && o[1] === lowest ? <span className="low">Lowest price</span> : null}
         </span>
-        <span className={s.cls}>{s.text}</span>
+        {same ? null : <span className={s.cls}>{s.text}</span>}
         <span className="amt">{money(o[1], m)}</span>
         <BuyLink href={rowUrl(o[0], o[3], sub)} source={o[0]} market={m} placement={placement} paid={paid} className="go">
           link
@@ -54,15 +58,16 @@ function MarketRows({ m, product, ebayQuery, placement, limit, moreHref }: { m: 
   };
   return (
     <div className={`mk mk-${m}`}>
-      {live.length === 0 ? <p className="none">No store in {MARKET_LABEL[m]} lists it in stock or on pre-order right now.</p> : null}
+      {live.length === 0 ? <p className="none">No store in {/^U/.test(m) || m === "EU" ? "the " : ""}{MARKET_LABEL[m]} lists it in stock or on pre-order right now.</p> : null}
+      {same && live.length > 1 ? <p className="same"><span className={status(live[0][2]).cls}>{same}</span> at {live.length} sellers, cheapest first</p> : null}
       <ul className="rows">
         {head.slice(0, tcg ? 1 : 0).map(row)}
         {ebay ? (
-          <li className="row">
+          <li className={same ? "row plain" : "row"}>
             <span className="who">
               eBay <span className="ad">Ad</span>
             </span>
-            <span className="st">Search listings</span>
+            {same ? null : <span className="st">Listings</span>}
             <span className="amt muted">See eBay</span>
             <BuyLink href={ebay} source="ebay" market={m} placement={placement} paid className="go">
               link
@@ -71,13 +76,16 @@ function MarketRows({ m, product, ebayQuery, placement, limit, moreHref }: { m: 
         ) : null}
         {head.slice(tcg ? 1 : 0).map(row)}
       </ul>
-      {rest > 0 ? (
+      {rest.length > 0 ? (
         moreHref ? (
           <a className="morelink" href={moreHref}>
-            {rest} more {rest === 1 ? "store" : "stores"} in {MARKET_LABEL[m]}
+            {rest.length} more {rest.length === 1 ? "store" : "stores"} in {/^U/.test(m) || m === "EU" ? "the " : ""}{MARKET_LABEL[m]}
           </a>
         ) : (
-          <p className="none">{rest} more {rest === 1 ? "store" : "stores"} at higher prices.</p>
+          <details className="fold">
+            <summary>Show {rest.length} more {rest.length === 1 ? "store" : "stores"}</summary>
+            <ul className="rows">{rest.map((o, i) => row(o, limit + i))}</ul>
+          </details>
         )
       ) : null}
     </div>

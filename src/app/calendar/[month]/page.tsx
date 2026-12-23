@@ -42,7 +42,7 @@ export default function MonthPage({ params }: { params: { month: string } }) {
       {archived.length ? (
         <>
           <h2>Also released that month</h2>
-          <ul>
+          <ul className="plainlist">
             {archived.map((s) => (
               <li key={s.slug}>
                 <Link href={`/${gameOf(s).slug}/${s.slug}`} prefetch={false}>{s.name}</Link>{" "}

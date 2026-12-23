@@ -8,7 +8,7 @@ import { allArchivedProducts, archivedProduct, buildToday, gameOf, isProductInde
 import { gameBySlug } from "@/lib/games";
 import { fromCents } from "@/lib/headline";
 import { daysFrom, isUpcoming, sellersIn } from "@/lib/window";
-import { longDate, money } from "@/lib/format";
+import { longDate, money, photoAt } from "@/lib/format";
 import type { ReleaseProduct } from "@/lib/types";
 import { SITE } from "@/lib/site";
 
@@ -32,6 +32,7 @@ export function generateMetadata({ params }: { params: { game: string; set: stri
   const { set: s, product: p } = hit;
   const up = isUpcoming(s, buildToday());
   const us = p.offers.filter((o) => o[4] === "US" && (o[2] & 3) !== 0).sort((a, b) => a[1] - b[1]);
+  const photo = p.image ? photoAt(p.image, "in_1000x1000") : null;
   return {
     title: up ? `${p.name} Pre-Order: Cheapest Price Now` : `${p.name}: Cheapest Price in Stock`,
     description: `${p.name} ${up ? "releases" : "released"} ${s.releasedOn ? `on ${longDate(s.releasedOn)}` : "soon"}.${
@@ -39,6 +40,8 @@ export function generateMetadata({ params }: { params: { game: string; set: stri
     } Compare every store${up ? " taking pre-orders" : ""}, cheapest first.`,
     alternates: { canonical: path },
     robots: isProductIndexable(s) ? undefined : { index: false, follow: true },
+    // A link shows the product itself, TCGplayer's own photo; without one the page keeps its set's picture (opengraph-image.tsx).
+    ...(photo ? { openGraph: { siteName: SITE.name, type: "website", locale: "en", url: path, images: [{ url: photo, alt: p.name }] }, twitter: { card: "summary_large_image", images: [photo] } } : {}),
   };
 }
 
@@ -150,11 +153,11 @@ export default function ProductPage({ params }: { params: { game: string; set: s
         ) : null}
       </dl>
       <ReleaseShare name={p.name} path={path} day={up ? s.releasedOn : null} />
-      <section className="prod">
-        {p.image ? <img src={p.image} alt={p.name} width={120} height={120} /> : <div />}
+      <section className="prod lead">
+        {p.image ? <img src={p.image} alt={p.name} width={200} height={200} /> : <div />}
         <div>
           <h2 style={{ marginTop: 0 }}>{up ? "Where to pre-order it" : "Where to buy it"}</h2>
-          <PriceTable product={p} ebayQuery={`${g.ebay} ${s.name} ${p.type ?? ""}`.trim()} placement="product" limit={30} />
+          <PriceTable product={p} ebayQuery={`${g.ebay} ${s.name} ${p.type ?? ""}`.trim()} placement="product" limit={10} />
         </div>
       </section>
       <p className="note">

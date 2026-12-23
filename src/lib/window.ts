@@ -47,10 +47,11 @@ export function hasProductPage(p: Pick<ReleaseProduct, "type" | "offers">): bool
   return !!p.type && PAGE_TYPES.has(p.type) && bestMarketSellers(p) >= 2;
 }
 
-/** Games with their own Compare Empire site (owner's card, 2026-12-20): Dex (pkm, pkj), MTG Compare, OP Compare, Lorcana,
- *  RiftCompare, YGO, Gundam, Cyberpunk, SWUCompare, FabCompare. Their product pages here stay live for visitors but are
+/** Games with their own Compare Empire site that Google shows (owner's card, 2026-12-20): Dex (pkm, pkj), MTG Compare,
+ *  OP Compare, Lorcana, RiftCompare, Cyberpunk, SWUCompare, FabCompare. Yu-Gi-Oh! and Gundam stay indexable here (owner's
+ *  card, 2026-12-23: their own sites get about one Google impression a day, so hiding the copy would leave Google nothing). Their product pages here stay live for visitors but are
  *  noindex and out of the sitemap, so two of our hosts never compete for one product. Set pages (the release news) stay. */
-export const DEDICATED_SITE_LINES: ReadonlySet<string> = new Set(["mtg", "pkm", "pkj", "op", "lor", "rb", "ygo", "gun", "cp", "swu", "fab"]);
+export const DEDICATED_SITE_LINES: ReadonlySet<string> = new Set(["mtg", "pkm", "pkj", "op", "lor", "rb", "cp", "swu", "fab"]);
 
 /** A product page is indexable when its set is and its game has no site of ours that prices the same product. */
 export function productIndexable(s: ReleaseSet, today: string): boolean {
