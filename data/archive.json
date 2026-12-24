@@ -289,6 +289,14 @@
    "setSlug": "up01bt-goddess-of-victory-nikke-precious-booster",
    "setName": "UP01BT: GODDESS OF VICTORY: NIKKE Precious Booster",
    "line": "ua"
+  },
+  "legacy-pre-rift-kit": {
+   "slug": "legacy-pre-rift-kit",
+   "name": "Legacy - Pre-Rift Kit",
+   "type": "Collection",
+   "setSlug": "legacy",
+   "setName": "Legacy",
+   "line": "rb"
   }
  }
 }
