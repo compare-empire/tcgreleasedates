@@ -3,7 +3,7 @@ name: Look
 on:
   push:
     branches: [claude/project-thread-2tk1x6]
-    paths: [look/**]
+    paths: ["look/*.env", look/shoot.js]
 permissions:
   contents: write
 jobs:

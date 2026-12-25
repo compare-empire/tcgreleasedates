@@ -1,0 +1,21 @@
+# One-off, on this branch only: photographs our live home pages. Deleted when the redesign is done.
+name: Live look
+on:
+  push:
+    branches: [claude/project-thread-2tk1x6]
+    paths: [look/live.txt]
+permissions:
+  contents: write
+jobs:
+  live:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: mkdir /tmp/pw && cd /tmp/pw && npm init -y >/dev/null && npm i playwright && npx playwright install --with-deps chromium
+      - run: cp look/live.js /tmp/pw/ && cd /tmp/pw && node live.js "$GITHUB_WORKSPACE/look/live.txt" "$GITHUB_WORKSPACE/look/out"
+      - run: |
+          git config user.name look && git config user.email look@users.noreply.github.com
+          git checkout --orphan look-out-live && git reset -q && git add -f look/out && git commit -qm "Photos" && git push -f origin HEAD:refs/heads/claude/project-thread-2tk1x6-out-live

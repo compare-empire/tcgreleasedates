@@ -1,0 +1,6 @@
+rift-d|https://riftcompare.com/|d
+rift-p|https://riftcompare.com/|p
+dex-d|https://dexcompare.io/us|d
+dex-p|https://dexcompare.io/us|p
+mtg-d|https://mtgcompare.app/|d
+mtg-p|https://mtgcompare.app/|p
