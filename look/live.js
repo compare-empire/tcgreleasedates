@@ -30,6 +30,7 @@ const { chromium } = require("playwright"); const fs = require("fs");
         out.width = document.documentElement.scrollWidth + "/" + innerWidth; out.height = document.documentElement.scrollHeight; return out;
       });
       log.push(JSON.stringify({ name, status: res.status(), at: p.url(), errs, ...info }));
+      await p.evaluate(() => [...document.querySelectorAll("h2")].find((h) => /Most popular/.test(h.textContent))?.scrollIntoView({ block: "center" })); await p.waitForTimeout(1500); await p.screenshot({ path: `${out}/${name}-shelf.jpg`, type: "jpeg", quality: 78 });
       await p.evaluate(() => window.scrollTo(0, 0)); await p.emulateMedia({ reducedMotion: "reduce" }); await p.waitForTimeout(500);
       await p.screenshot({ path: `${out}/${name}-full.jpg`, type: "jpeg", quality: 70, fullPage: true, scale: "css" });
     } catch (e) { log.push(name + " FAILED " + String(e).slice(0, 200)); }
