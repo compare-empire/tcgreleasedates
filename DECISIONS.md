@@ -129,3 +129,17 @@ Their set pages, the release news this site exists for, stay indexable. Games wi
 pages in Google. On 23 Dec's data: 109 product pages in the sitemap before, 45 after. TCG Prices did the same for its own
 copies the same day (tcgcompare #456). Pinned by `tests/window.test.ts` and `tests/sitemap.test.ts`. Merged after the
 December core update finished rolling out.
+
+## 2026-12-25: Bronze, Silver, Gold and Diamond, and a Premium drop-down
+
+Owner: "for premium, we want something that people actually want and will actually pay for", plans laid out on one page, a drop-down
+with every feature on computers and phones, on every site. The same plans, prices and tools as the sister sites (`lib/plans.ts`):
+Silver is the old Premium at the old price, Gold adds nine price tools, Diamond adds two reports for shops.
+
+- **Plans** on `/premium` (`components/plans/`), `/account` is only the account now. Checkout, billing and passes stay the shared
+  service's. Current members keep what they pay for. Every price on the site stays free.
+- **Tools** at `/premium/<tool>`: static, noindex, the first rows free. `scripts/gold.ts` reads this site's own `data/releases.json`
+  and folds the day into `data/gold/store-history.json` (seeded with TCG Prices' own 40 days), then writes `public/gold/`. Only
+  independent stores' in-stock prices: TCGplayer, eBay and Amazon may not feed a paid tool, and a pre-order is not stock.
+- **The daily job never waits for them** (continue-on-error), but its last step fails the run when they are over two days old.
+- No price alerts or watch list are claimed: this site has none. `tests/gold.test.ts`.

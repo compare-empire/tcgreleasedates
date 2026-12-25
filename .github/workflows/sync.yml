@@ -39,12 +39,20 @@ jobs:
       - name: Take out photos TCGplayer does not have yet
         continue-on-error: true
         run: npx tsx scripts/check-photos.ts
+      # Gold and Diamond's daily files (lib/gold-file.ts). Never holds the prices back: the last step
+      # fails the run, and GitHub emails the owner, when they are more than two days old.
+      - name: Premium tool files
+        continue-on-error: true
+        run: npx tsx scripts/gold.ts
       - run: npm test
       - name: Commit
         run: |
           git config user.name "tcgreleasedates-bot"
           git config user.email "actions@users.noreply.github.com"
-          git add data
+          git add data public/gold
           if git diff --cached --quiet; then echo "No change."; exit 0; fi
           git commit -m "data: daily prices [deploy]"
           git push
+      - name: Premium tool files are fresh
+        run: |
+          node -e 'const h=JSON.parse(require("fs").readFileSync("data/gold/store-history.json","utf8"));const d=Math.floor(Date.now()/864e5)-h.through;console.log(`${d} days old`);if(d>2)process.exit(1)'
