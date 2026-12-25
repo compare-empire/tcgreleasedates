@@ -1,10 +1,14 @@
 import "./globals.css";
 import "./takeover-kit.css";
+import "@/components/plans/plans.css";
+import "@/components/plans/member.css";
+import "@/components/premium/header-premium.css";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Analytics } from "@vercel/analytics/react";
 import { MarketSelect, MARKET_SCRIPT } from "@/components/MarketSelect";
 import { ClickTracker } from "@/components/BuyLink";
+import { HeaderPremium } from "@/components/premium/HeaderPremium";
 import { AccountHeaderLink, NoPopupsForPremium } from "@/components/Premium";
 import { SiteTakeover } from "@/components/SiteTakeover";
 import { SITE } from "@/lib/site";
@@ -48,6 +52,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               </Link>
             </nav>
             <span className="acct-tools">
+              <HeaderPremium />
               <AccountHeaderLink />
               <MarketSelect />
             </span>
