@@ -1,0 +1,13 @@
+mtg-us-d-0|/us|d|0|dark
+mtg-us-d-1|/us|d|330|dark
+mtg-us-d-2|/us|d|1000|dark
+mtg-home-d-0|/|d|0|dark
+mtg-home-p-0|/|p|0|dark
+mtg-us-p-0|/us|p|0|dark
+mtg-us-p-1|/us|p|1300|dark
+mtg-us-light|/us|d|0|light
+mtg-us-give|/us|d|2100|dark
+mtg-still|/us|d|0|dark|still
+mtg-set|/us/sets/star-trek|d|0|dark
+mtg-box|/us/p/star-trek-play-booster-box|d|0|dark
+mtg-type|/us/type/play-booster-boxes|d|0|dark

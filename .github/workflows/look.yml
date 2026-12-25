@@ -10,9 +10,10 @@ jobs:
   look:
     runs-on: ubuntu-latest
     timeout-minutes: 25
+    strategy: { fail-fast: false, matrix: { site: [rift, dex, mtg] } }
     steps:
       - uses: actions/checkout@v4
-      - run: echo "$(cat look/target.env)" >> "$GITHUB_ENV"
+      - run: echo "$(cat look/${{ matrix.site }}.env)" >> "$GITHUB_ENV"
       - uses: actions/checkout@v4
         with: { repository: "${{ env.REPO }}", ref: "${{ env.REF }}", path: site }
       - uses: actions/setup-node@v4
@@ -24,8 +25,8 @@ jobs:
         env: { PUBLIC_DATA_MODE: files }
         run: |
           bash -c "$START" > /tmp/server.log 2>&1 &
-          for i in $(seq 1 100); do curl -s -o /dev/null localhost:3100 && break; sleep 4; done
-          cp "$GITHUB_WORKSPACE/look/shoot.js" /tmp/pw/ && cd /tmp/pw && node shoot.js "$GITHUB_WORKSPACE/look/shots.txt" "$GITHUB_WORKSPACE/look/out" || tail -50 /tmp/server.log
+          for i in $(seq 1 170); do curl -s -o /dev/null localhost:3100 && break; sleep 4; done
+          cp "$GITHUB_WORKSPACE/look/shoot.js" /tmp/pw/ && cd /tmp/pw && node shoot.js "$GITHUB_WORKSPACE/look/${{ matrix.site }}.txt" "$GITHUB_WORKSPACE/look/out" || tail -50 /tmp/server.log
       - run: |
           git config user.name look && git config user.email look@users.noreply.github.com
-          git checkout --orphan look-out && git reset -q && git add -f look/out && git commit -qm "Photos" && git push -f origin HEAD:refs/heads/claude/project-thread-2tk1x6-out
+          git checkout --orphan look-out-${{ matrix.site }} && git reset -q && git add -f look/out && git commit -qm "Photos" && git push -f origin HEAD:refs/heads/claude/project-thread-2tk1x6-out-${{ matrix.site }}

@@ -1,0 +1,13 @@
+dex-us-d-0|/us|d|0|dark
+dex-us-d-1|/us|d|330|dark
+dex-us-d-2|/us|d|1000|dark
+dex-home-d-0|/|d|0|dark
+dex-home-p-0|/|p|0|dark
+dex-us-p-0|/us|p|0|dark
+dex-us-p-1|/us|p|1300|dark
+dex-us-light|/us|d|0|light
+dex-us-give|/us|d|2100|dark
+dex-still|/us|d|0|dark|still
+dex-set|/us/sets/delta-reign|d|0|dark
+dex-box|/us/p/delta-reign-booster-box|d|0|dark
+dex-type|/us/type/booster-boxes|d|0|dark
