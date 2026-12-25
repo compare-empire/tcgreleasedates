@@ -1,0 +1,4 @@
+op-d-0 first screen: 1 pictures, 1 KB; width 1440/1440; moving 2; biggest 1KB http://localhost:3100/logo-mask.svg
+op-d-1 first screen: 1 pictures, 1 KB; width 1440/1440; moving 2; biggest 1KB http://localhost:3100/logo-mask.svg
+op-p-0 first screen: 17 pictures, 985 KB; width 390/390; moving 33; biggest 135KB https://tcgplayer-cdn.tcgplayer.com/product/712901_in_1000x1000.jpg , 117KB https://tcgplayer-cdn.tcgplayer.com/product/712909_in_1000x1000.jpg , 91KB https://tcgplayer-cdn.tcgplayer.com/product/712902_in_1000x1000.jpg , 71KB https://tcgplayer-cdn.tcgplayer.com/product/632504_400w.jpg
+op-p-1 first screen: 17 pictures, 985 KB; width 390/390; moving 32; biggest 135KB https://tcgplayer-cdn.tcgplayer.com/product/712901_in_1000x1000.jpg , 117KB https://tcgplayer-cdn.tcgplayer.com/product/712909_in_1000x1000.jpg , 91KB https://tcgplayer-cdn.tcgplayer.com/product/712902_in_1000x1000.jpg , 71KB https://tcgplayer-cdn.tcgplayer.com/product/632504_400w.jpg
