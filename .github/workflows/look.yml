@@ -10,7 +10,7 @@ jobs:
   look:
     runs-on: ubuntu-latest
     timeout-minutes: 25
-    strategy: { fail-fast: false, matrix: { site: [tcgp, fab, swu, ygo, gun, lor, cyb, op, war, fig, sce, bri, cam, ce, rtb, trd, pika] } }
+    strategy: { fail-fast: false, matrix: { site: [op, pika] } }
     steps:
       - uses: actions/checkout@v4
       - run: echo "$(cat look/${{ matrix.site }}.env)" >> "$GITHUB_ENV"
