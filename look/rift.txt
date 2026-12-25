@@ -1,9 +1,0 @@
-rift-us-d-0|/|d|0
-rift-us-d-1|/|d|330
-rift-us-d-2|/|d|1150
-rift-us-p-0|/|p|0
-rift-us-p-1|/|p|1100
-rift-au-d-0|/au|d|0
-rift-still|/|d|0|dark|still
-rift-card|/card/ahri-nine-tailed-fox-kdc-001-005-promo|d|0
-rift-set|/sets/vendetta|d|0
