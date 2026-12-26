@@ -41,6 +41,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             <Link href="/" prefetch={false} className="brand">
               <i aria-hidden>TRD</i><span>TCG Release Dates</span>
             </Link>
+            {/* Phones: one row (owner, 2026-12-26: "I don't want two rows for the header"); the games are the home page's own list. */}
+            <Link href="/#games" prefetch={false} className="games-go">
+              Games
+            </Link>
             <nav className="main" aria-label="Games">
               {top.map((g) => (
                 <Link key={g!.slug} href={`/${g!.slug}`} prefetch={false}>
