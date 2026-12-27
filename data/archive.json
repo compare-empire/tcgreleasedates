@@ -297,6 +297,14 @@
    "setSlug": "legacy",
    "setName": "Legacy",
    "line": "rb"
+  },
+  "tales-of-series-booster-box": {
+   "slug": "tales-of-series-booster-box",
+   "name": "Tales of SERIES Booster Box",
+   "type": "Booster Box",
+   "setSlug": "tales-of-series",
+   "setName": "Tales of SERIES",
+   "line": "ws"
   }
  }
 }
