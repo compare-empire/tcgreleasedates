@@ -1,10 +1,11 @@
 import type { MetadataRoute } from "next";
 import { buildToday, gameOf, gamesWithPages, isProductIndexable, isSetIndexable, liveSets, productPages, setsInMonth, setsOfGame, monthDates } from "@/lib/data";
 import { monthSlug, monthFromSlug } from "@/lib/format";
+import { PRODUCTS_HIDDEN_FROM_GOOGLE } from "@/lib/window";
 import { SITE } from "@/lib/site";
 
-/** Only indexable pages: live sets with 2+ sellers somewhere, their product pages (not for games with their own site of ours), games with live sets, and the current
- *  and coming months. Archived and noindex pages never appear (tests/sitemap.test.ts). */
+/** Only indexable pages: live sets with 2+ sellers somewhere, games with live sets, and the current
+ *  and coming months. Archived and noindex pages never appear, nor product pages, which are hidden from Google alone (lib/window.ts): scripts/indexnow-submit.ts sends Bing those (tests/sitemap.test.ts). */
 export default function sitemap(): MetadataRoute.Sitemap {
   const u = (p: string) => `${SITE.url}${p}`;
   const out: MetadataRoute.Sitemap = [{ url: u("/") }, { url: u("/about") }, { url: u("/contact") }];
@@ -13,7 +14,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     if (!isSetIndexable(s)) continue;
     const base = `/${gameOf(s).slug}/${s.slug}`;
     out.push({ url: u(base) });
-    if (isProductIndexable(s)) for (const p of productPages(s)) out.push({ url: u(`${base}/${p.slug}`) });
+    if (!PRODUCTS_HIDDEN_FROM_GOOGLE && isProductIndexable(s)) for (const p of productPages(s)) out.push({ url: u(`${base}/${p.slug}`) });
   }
   const thisMonth = buildToday().slice(0, 7);
   for (const slug of [...new Set(monthDates().map(monthSlug))]) {

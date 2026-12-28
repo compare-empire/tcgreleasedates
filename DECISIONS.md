@@ -187,3 +187,15 @@ Owner: "Premium is still super glitchy on mobile phones and also I don't want tw
 - `PremiumMenu` is now ONE link for everyone, the same width before and after the account answers (this browser remembers the last
   plan). For a visitor a tap opens the list; a member goes to the dashboard. A tap before the scripts arrive still leads there. The
   list hangs from `<body>` and on a phone is a sheet under the header with its own scroll. `tests/premium-menu-phone.test.ts`.
+
+## 2026-12-28 · Product pages are hidden from Google only; the release news stays
+
+The owner's card, 28 Dec: "Yes, one site per game" (YGO, SWU, Fab, Gundam cards and release-date product pages hidden from Google only;
+links between our sites stop counting; all stay open, and it can be undone). Why: a dozen of our sites carry the same prices of the same
+products and mostly link to each other, and Google has taken most of them out whole. That this is the cause is our best reading, not proven.
+
+- **`PRODUCTS_HIDDEN_FROM_GOOGLE` (`lib/window.ts`):** a product page that was open to search engines now says noindex to Google by name and
+  stays open to the rest. It replaces the 23 December card, which had kept Yu-Gi-Oh! and Gundam products here. Products of a game with its
+  own site stay noindex for all, as since 20 December. Set pages, games and the calendar stay in Google.
+- The sitemap no longer lists product pages; `scripts/indexnow-submit.ts` still sends Bing those it may show.
+- Links to our other sites were `nofollow` already. Undo: set the constant to `false`. `tests/sitemap.test.ts`.

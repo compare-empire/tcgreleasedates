@@ -3,6 +3,7 @@
 // live or the ping is refused, so a ping that stopped working is an email, not a green run.
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { INDEXNOW_KEY, pickUrls, type Sent } from "../src/lib/indexnow";
+import { productPagesNotForGoogle } from "../src/lib/data";
 import { SITE } from "../src/lib/site";
 
 const STATE = ".indexnow-state.json";
@@ -18,6 +19,7 @@ async function main() {
   if ((await text(keyLocation)).trim() !== INDEXNOW_KEY) throw new Error(`${keyLocation} serves another key`);
   const urls = [...(await text(`${SITE.url}/sitemap.xml`)).matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
   if (!urls.length) throw new Error("the sitemap lists no page");
+  urls.push(...productPagesNotForGoogle().map((p) => `${SITE.url}${p}`));
   const sent: Sent = existsSync(STATE) ? JSON.parse(readFileSync(STATE, "utf8")) : {};
   const today = new Date().toISOString().slice(0, 10);
   const urlList = pickUrls(urls, sent, today);

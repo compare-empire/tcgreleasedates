@@ -3,7 +3,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { GAMES, gameById, type Game } from "./games";
-import { hasProductPage, inWindow, isUpcoming, productIndexable, setIndexable, todayIso } from "./window";
+import { PRODUCTS_HIDDEN_FROM_GOOGLE, hasProductPage, inWindow, isUpcoming, productIndexable, setIndexable, todayIso } from "./window";
 import type { Archive, Market, ReleaseData, ReleaseProduct, ReleaseSet } from "./types";
 import { MARKETS } from "./types";
 
@@ -48,6 +48,10 @@ export const allArchivedProducts = () => Object.values(load().archive.products);
 
 export const isSetIndexable = (s: ReleaseSet) => setIndexable(s, buildToday());
 export const isProductIndexable = (s: ReleaseSet) => productIndexable(s, buildToday());
+
+/** The product pages every engine but Google may list (lib/window.ts): not in the sitemap, sent to Bing by scripts/indexnow-submit.ts. */
+export const productPagesNotForGoogle = (): string[] =>
+  PRODUCTS_HIDDEN_FROM_GOOGLE ? liveSets().filter(isProductIndexable).flatMap((s) => productPages(s).map((p) => `/${gameOf(s).slug}/${s.slug}/${p.slug}`)) : [];
 
 /** Games with a page: any game that has (or once had) a set here, so a game URL never 404s once it existed. */
 export function gamesWithPages(): Game[] {

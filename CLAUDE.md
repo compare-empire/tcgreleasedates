@@ -11,7 +11,8 @@ Compare Empire sister sites' data. Read `README.md`, then `DECISIONS.md`. It is 
 - **Never invent a release date.** A date is TCGplayer's published one, or "Date not announced".
 - **Small on purpose.** A set is indexable only in the window (upcoming or released 60 days ago or less) with a product
   2+ sellers price in one market; a product page needs a main sealed type (`PAGE_TYPES`) and 2+ sellers in one market.
-  The sitemap lists only indexable pages (`tests/sitemap.test.ts`). Don't add page types (tags, filters, per-store
+  Product pages are hidden from Google only (owner, 2026-12-28; `PRODUCTS_HIDDEN_FROM_GOOGLE`): other engines keep them.
+  The sitemap lists only the pages Google may show (`tests/sitemap.test.ts`). Don't add page types (tags, filters, per-store
   pages) without the owner.
 - **URLs never 404 once live**: `data/archive.json` keeps every set and product page that left; they render noindex.
 - **Static only**: `generateStaticParams` + `dynamicParams = false`, no `revalidate`, no request reads, `prefetch={false}`
