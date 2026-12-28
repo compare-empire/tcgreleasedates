@@ -1,4 +1,5 @@
 "use client";
+import { MoreRow } from "@/components/MoreRow";
 import { useEffect, useState } from "react";
 import { track } from "@vercel/analytics";
 
@@ -22,17 +23,19 @@ export function GameFilter({ games }: { games: { id: string; short: string }[] }
   return (
     <>
       {on.length > 0 && <style>{`#releases li[data-g]:not(${mine}){display:none}#releases section:not(:has(:is(${mine}))){display:none}`}</style>}
-      <div className="filter" role="group" aria-label="Show only these games">
-        <button type="button" aria-pressed={!on.length} onClick={() => set([])}>All games</button>
-        {games.map((g) => {
-          const is = on.includes(g.id);
-          return (
-            <button key={g.id} type="button" aria-pressed={is} onClick={() => { set(is ? on.filter((x) => x !== g.id) : [...on, g.id]); try { track("my_games", { game: g.id, on: !is }); } catch { /* fine */ } }}>
-              {g.short}
-            </button>
-          );
-        })}
-      </div>
+      <MoreRow>
+        <div className="filter" role="group" aria-label="Show only these games">
+          <button type="button" aria-pressed={!on.length} onClick={() => set([])}>All games</button>
+          {games.map((g) => {
+            const is = on.includes(g.id);
+            return (
+              <button key={g.id} type="button" aria-pressed={is} onClick={() => { set(is ? on.filter((x) => x !== g.id) : [...on, g.id]); try { track("my_games", { game: g.id, on: !is }); } catch { /* fine */ } }}>
+                {g.short}
+              </button>
+            );
+          })}
+        </div>
+      </MoreRow>
     </>
   );
 }
