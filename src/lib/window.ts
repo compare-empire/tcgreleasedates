@@ -47,13 +47,17 @@ export function hasProductPage(p: Pick<ReleaseProduct, "type" | "offers">): bool
   return !!p.type && PAGE_TYPES.has(p.type) && bestMarketSellers(p) >= 2;
 }
 
-/** Games with their own Compare Empire site that Google shows (owner's card, 2026-12-20): Dex (pkm, pkj), MTG Compare,
- *  OP Compare, Lorcana, RiftCompare, Cyberpunk, SWUCompare, FabCompare. Yu-Gi-Oh! and Gundam stay indexable here (owner's
- *  card, 2026-12-23: their own sites get about one Google impression a day, so hiding the copy would leave Google nothing). Their product pages here stay live for visitors but are
- *  noindex and out of the sitemap, so two of our hosts never compete for one product. Set pages (the release news) stay. */
+/** Games with their own Compare Empire site (owner's card, 2026-12-20): Dex (pkm, pkj), MTG Compare, OP Compare, Lorcana,
+ *  RiftCompare, Cyberpunk, SWUCompare, FabCompare. Their product pages here are for no engine, so two of our hosts never
+ *  compete for one product. Set pages (the release news) stay. */
 export const DEDICATED_SITE_LINES: ReadonlySet<string> = new Set(["mtg", "pkm", "pkj", "op", "lor", "rb", "cp", "swu", "fab"]);
 
-/** A product page is indexable when its set is and its game has no site of ours that prices the same product. */
+/** One site per game in Google (owner's card, 2026-12-28; replaces the 23 December card that kept Yu-Gi-Oh! and Gundam here):
+ *  TCG Prices or a game's own site shows Google the product, this site shows it the release news. No product page here asks Google
+ *  to list it. The pages stay live and open to every other engine and assistant. To undo: false. */
+export const PRODUCTS_HIDDEN_FROM_GOOGLE: boolean = true;
+
+/** A product page is open to search engines when its set is and its game has no site of ours that prices the same product. */
 export function productIndexable(s: ReleaseSet, today: string): boolean {
   return !DEDICATED_SITE_LINES.has(s.line) && setIndexable(s, today);
 }
