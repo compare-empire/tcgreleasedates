@@ -15,6 +15,7 @@ export function GET() {
     "",
     "## Main pages",
     `- [Release calendar](${u("/")}): every upcoming set in date order`,
+    `- [Do pre-order prices drop?](${u("/guides/do-tcg-pre-order-prices-drop")}): 11 booster boxes before and after release, read on 29 December 2026`,
     `- [How this site works](${u("/about")}): where dates and prices come from`,
     "",
     "## Release dates by game",

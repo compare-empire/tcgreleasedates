@@ -221,3 +221,14 @@ place of, the gradients, medals and graphics of 25 Dec. The same change on every
 - **Home page:** one tool, two real rows and two faded ones, one button. No tabs.
 - **Dashboard:** a plain heading, and the tools as a list of names.
 - Plans, prices, what each plan includes, checkout, and every address are unchanged. `tests/premium-quiet.test.ts` keeps the look.
+
+## 2026-12-29 · One guide: do pre-order prices drop?
+
+Bill, 29 Dec: "put blog posts on pretty much all of our websites", with scroll animations. That is the go-ahead for one page of a new kind
+here, `/guides/do-tcg-pre-order-prices-drop`; the site otherwise stays as small as before.
+
+- The falls are a dated record from TCG Prices' daily TCGplayer market prices (`src/lib/preorder-drop.ts`): every booster box released 20 Nov
+  to 18 Dec 2026 with a price more than three days before release. The six boxes of 29 January show today's price from the site's own data.
+- It must build after those sets leave the calendar: a set no longer live loses its link and its row, never the page (`tests/guide.test.ts`).
+- `src/lib/story.ts` and `src/app/story.css`: plain HTML and CSS scroll timelines, no script. The class prefix is `gs` because `st` is
+  this site's stock label.

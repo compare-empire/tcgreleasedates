@@ -370,3 +370,13 @@ body { background-image: radial-gradient(56% 100% at 50% 0%, rgb(var(--show-1) /
 .more-row[data-open] > :first-child { flex-wrap: wrap; overflow: visible; margin-inline: 0 !important; padding-inline: 0 !important; -webkit-mask-image: none !important; mask-image: none !important; }
 .more-row[data-open] > .more-btn { margin-top: .625rem; }
 .more-row[data-open] > .more-btn svg { transform: rotate(180deg); }
+
+/* The guide: the scroll-driven blocks (story.css) take the site's own colours, and the day's six boxes. */
+.gs{--gs-accent:var(--acc);--gs-page:var(--bg)}
+.gs-bars{max-width:72ch}.gs-bars p{max-width:none}
+.guide>ul:not([role]),.guide>ol{max-width:72ch}
+.guide-day{list-style:none;margin:8px 0 16px;padding:0;max-width:72ch}
+.guide-day li{display:grid;grid-template-columns:72px minmax(0,1fr) auto;gap:14px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.guide-day img{width:72px;height:72px;object-fit:contain}
+.guide-day small{display:block;color:var(--mut)}
+.guide-day b{font-variant-numeric:tabular-nums;white-space:nowrap}
