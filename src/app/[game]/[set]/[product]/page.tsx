@@ -127,44 +127,44 @@ export default function ProductPage({ params }: { params: { game: string; set: s
         <Link href="/" prefetch={false}>Home</Link> › <Link href={`/${g.slug}`} prefetch={false}>{g.name}</Link> ›{" "}
         <Link href={setPath} prefetch={false}>{s.name}</Link> › {p.type ?? "Product"}
       </div>
-      <h1>{up ? `${p.name} pre-order: cheapest price` : `${p.name}: cheapest price in stock`}</h1>
-      {answer ? <p className="lede" data-answer="">{answer}</p> : null}
-      <p className="lede">
-        {up ? "Releases" : "Released"} {s.releasedOn ? longDate(s.releasedOn) : "on a date not announced yet"}. Every store we found
-        {up ? " taking pre-orders" : " selling it"}, cheapest first, in your country&apos;s currency.
-      </p>
-      <dl className="facts">
-        <div>
-          <dt>Lowest price</dt>
-          <dd><FromPrice cents={fromCents(p)} /></dd>
-        </div>
-        <div>
-          <dt>Release date</dt>
-          <dd>{s.releasedOn ? longDate(s.releasedOn) : "Not announced"}</dd>
-        </div>
-        <div>
-          <dt>{up ? "Days to go" : "Released"}</dt>
-          <dd>{days == null ? "–" : up ? days : days === 0 ? "Today" : `${-days} days ago`}</dd>
-        </div>
-        {p.marketCents ? (
+      {/* The quick view's order (owner, 2026-12-30): photo and name on the left, the price rows on the right, no "lowest price" box.
+          No live eBay or TCGplayer listings and no price history here: this site holds none, so those blocks are not drawn. */}
+      <div className="item" data-item-page="">
+        <div className="item-head" data-item="head">
+          {p.image ? <img src={p.image} alt={p.name} width={320} height={320} /> : null}
           <div>
-            <dt>TCGplayer market price</dt>
-            <dd>{money(p.marketCents, "US")}</dd>
+            <h1>{up ? `${p.name} pre-order: cheapest price` : `${p.name}: cheapest price in stock`}</h1>
+            <p className="muted">
+              {up ? "Releases" : "Released"} {s.releasedOn ? longDate(s.releasedOn) : "on a date not announced yet"}
+            </p>
           </div>
-        ) : null}
-      </dl>
-      <ReleaseShare name={p.name} path={path} day={up ? s.releasedOn : null} />
-      <section className="prod lead">
-        {p.image ? <img src={p.image} alt={p.name} width={200} height={200} /> : <div />}
-        <div>
-          <h2 style={{ marginTop: 0 }}>{up ? "Where to pre-order it" : "Where to buy it"}</h2>
-          <PriceTable product={p} ebayQuery={`${g.ebay} ${s.name} ${p.type ?? ""}`.trim()} placement="product" limit={10} />
         </div>
-      </section>
-      <p className="note">
-        Prices are each store&apos;s item price in its own currency, before shipping, from {storeName("tcgplayer")} and the stores
-        we read every day. A store&apos;s pre-order can ship a few days either side of the release date.
-      </p>
+        <section className="item-main" data-item="main">
+          <h2>{up ? "Where to pre-order it" : "Where to buy it"}</h2>
+          <PriceTable product={p} ebayQuery={`${g.ebay} ${s.name} ${p.type ?? ""}`.trim()} placement="product" limit={10} />
+          <p className="note">
+            Every store we found{up ? " taking pre-orders" : " selling it"}, cheapest first. Prices are each store&apos;s item price in its own
+            currency, before shipping, from {storeName("tcgplayer")} and the stores we read every day. A store&apos;s pre-order can ship a few
+            days either side of the release date.
+          </p>
+        </section>
+        <div className="item-facts" data-item="facts">
+          {answer ? <p className="muted" data-answer="">{answer}</p> : null}
+          <dl className="facts">
+            <div>
+              <dt>{up ? "Days to go" : "Released"}</dt>
+              <dd>{days == null ? "–" : up ? days : days === 0 ? "Today" : `${-days} days ago`}</dd>
+            </div>
+            {p.marketCents ? (
+              <div>
+                <dt>TCGplayer market</dt>
+                <dd>{money(p.marketCents, "US")}</dd>
+              </div>
+            ) : null}
+          </dl>
+          <ReleaseShare name={p.name} path={path} day={up ? s.releasedOn : null} />
+        </div>
+      </div>
       {others.length ? (
         <>
           <h2>More from {s.name}</h2>
