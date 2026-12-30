@@ -111,6 +111,41 @@
    "name": "UP01BT: GODDESS OF VICTORY: NIKKE Precious Booster",
    "line": "ua",
    "releasedOn": "2026-10-23"
+  },
+  "bp02-legends-awaken": {
+   "id": 24850,
+   "slug": "bp02-legends-awaken",
+   "name": "BP02: Legends Awaken",
+   "line": "pal",
+   "releasedOn": "2026-10-30"
+  },
+  "dz-bt16-parallactic-dawn": {
+   "id": 24795,
+   "slug": "dz-bt16-parallactic-dawn",
+   "name": "DZ-BT16: Parallactic Dawn",
+   "line": "cfv",
+   "releasedOn": "2026-10-30"
+  },
+  "eb05-extra-booster-one-piece-heroines-edition-vol-2": {
+   "id": 24820,
+   "slug": "eb05-extra-booster-one-piece-heroines-edition-vol-2",
+   "name": "EB05: Extra Booster One Piece Heroines Edition Vol. 2",
+   "line": "op",
+   "releasedOn": "2026-10-30"
+  },
+  "smash-palace-chorus-of-steel": {
+   "id": 24773,
+   "slug": "smash-palace-chorus-of-steel",
+   "name": "Smash Palace: Chorus of Steel",
+   "line": "fab",
+   "releasedOn": "2026-10-30"
+  },
+  "stardust-trails": {
+   "id": 24804,
+   "slug": "stardust-trails",
+   "name": "Stardust Trails",
+   "line": "gun",
+   "releasedOn": "2026-10-30"
   }
  },
  "products": {
@@ -305,6 +340,54 @@
    "setSlug": "tales-of-series",
    "setName": "Tales of SERIES",
    "line": "ws"
+  },
+  "legends-awaken-booster-box": {
+   "slug": "legends-awaken-booster-box",
+   "name": "Legends Awaken Booster Box",
+   "type": "Booster Box",
+   "setSlug": "bp02-legends-awaken",
+   "setName": "BP02: Legends Awaken",
+   "line": "pal"
+  },
+  "parallactic-dawn-booster-display": {
+   "slug": "parallactic-dawn-booster-display",
+   "name": "Parallactic Dawn Booster Display",
+   "type": "Booster Box",
+   "setSlug": "dz-bt16-parallactic-dawn",
+   "setName": "DZ-BT16: Parallactic Dawn",
+   "line": "cfv"
+  },
+  "extra-booster-one-piece-heroines-edition-vol-2-booster-box": {
+   "slug": "extra-booster-one-piece-heroines-edition-vol-2-booster-box",
+   "name": "Extra Booster: One Piece Heroines Edition Vol.2 - Booster Box",
+   "type": "Booster Box",
+   "setSlug": "eb05-extra-booster-one-piece-heroines-edition-vol-2",
+   "setName": "EB05: Extra Booster One Piece Heroines Edition Vol. 2",
+   "line": "op"
+  },
+  "extra-booster-one-piece-heroines-edition-vol-2-booster-box-case": {
+   "slug": "extra-booster-one-piece-heroines-edition-vol-2-booster-box-case",
+   "name": "Extra Booster: One Piece Heroines Edition Vol.2 - Booster Box Case",
+   "type": "Case",
+   "setSlug": "eb05-extra-booster-one-piece-heroines-edition-vol-2",
+   "setName": "EB05: Extra Booster One Piece Heroines Edition Vol. 2",
+   "line": "op"
+  },
+  "smash-palace-chorus-of-steel-box-set": {
+   "slug": "smash-palace-chorus-of-steel-box-set",
+   "name": "Smash Palace: Chorus of Steel Box Set",
+   "type": "Collection",
+   "setSlug": "smash-palace-chorus-of-steel",
+   "setName": "Smash Palace: Chorus of Steel",
+   "line": "fab"
+  },
+  "stardust-trails-booster-box": {
+   "slug": "stardust-trails-booster-box",
+   "name": "Stardust Trails Booster Box",
+   "type": "Booster Box",
+   "setSlug": "stardust-trails",
+   "setName": "Stardust Trails",
+   "line": "gun"
   }
  }
 }
