@@ -1,3 +1,4 @@
+import { DayBar } from "@/components/plans/DayBar";
 import Link from "next/link";
 import type { CSSProperties } from "react";
 import type { Metadata } from "next";
@@ -108,6 +109,8 @@ export default function Home() {
         </nav>
       </section>
       <div className="home-flow">
+      {/* A free day of Premium for coming back (owner, 2026-12-30; components/plans/DayBar.tsx): one slim row, as tall in every state. */}
+      <DayBar place="home" className="pl-daily-home pl-daily-gap" />
       <h2 id="coming">Coming soon</h2>
       <GameFilter games={filterGames} />
       <div id="releases">
