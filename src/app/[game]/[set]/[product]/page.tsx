@@ -93,14 +93,14 @@ export default function ProductPage({ params }: { params: { game: string; set: s
   const setPath = `/${g.slug}/${s.slug}`;
   const path = `${setPath}/${p.slug}`;
   const others = productPages(s).filter((x) => x.slug !== p.slug);
-  // GEO (Bill, 18 Dec 2026: "set up for GEO properly"): one quotable sentence under the h1 (the cheapest open US row, the store's
-  // name and the day the data was built; never an eBay price, which this site never has) and the questions the page answers,
+  // GEO (Bill, 18 Dec 2026: "set up for GEO properly"): one quotable sentence under the h1 (the lowest open US price, how many
+  // sellers have it and the day the data was built; never one store's name (owner, 2026-12-30), never an eBay price) and the questions the page answers,
   // shown as <details> and sent as FAQPage. No open US row, no sentence.
   const usOpen = p.offers.filter((o) => o[4] === "US" && (o[2] & 3) !== 0).sort((a, b) => a[1] - b[1]);
   const usBest = usOpen[0] ?? null;
   const usSellerCount = new Set(usOpen.map((o) => o[0])).size;
   const answer = usBest
-    ? `Cheapest ${up ? "pre-order" : "in-stock"} price for ${p.name} in the United States (checked ${longDate(today)}): ${money(usBest[1], "US")} at ${storeName(usBest[0])}${usSellerCount > 1 ? `, ${usSellerCount} sellers ${up ? "taking pre-orders" : "in stock"}` : ""}.`
+    ? `${p.name} ${up ? "pre-orders cost" : "costs"} from ${money(usBest[1], "US")} in the United States (checked ${longDate(today)}), with ${usSellerCount} ${usSellerCount === 1 ? "seller" : "sellers"} ${up ? "taking pre-orders" : "in stock"}. Every seller's price is in the table on this page.`
     : null;
   const faq: { q: string; a: string }[] = [
     {
@@ -109,7 +109,7 @@ export default function ProductPage({ params }: { params: { game: string; set: s
         ? `${up ? "It releases" : "It released"} on ${longDate(s.releasedOn)}, the date TCGplayer publishes for ${s.name}. A store's pre-order can ship a few days either side of it.`
         : `No release date has been announced yet. We show TCGplayer's published date as soon as there is one, and never estimate it.`,
     },
-    ...(answer ? [{ q: `Where is ${p.name} cheapest right now?`, a: answer }] : []),
+    ...(answer ? [{ q: `How much ${up ? "is" : "does"} ${p.name} ${up ? "to pre-order" : "cost"} right now?`, a: answer }] : []),
     { q: "Do these prices include shipping?", a: "No. Each price is the store's own item price in its own currency, before shipping. We never convert currencies and never show an eBay price." },
   ];
   return (

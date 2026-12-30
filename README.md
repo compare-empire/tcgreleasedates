@@ -1,6 +1,6 @@
 # TCG Release Dates
 
-tcgreleasedates.com: every upcoming trading card game release in one calendar, with the cheapest store to pre-order each
+tcgreleasedates.com: every upcoming trading card game release in one calendar, with every store's price to pre-order each
 sealed product in the visitor's country. A Compare Empire site, built SEO-first as a proof of concept (owner, 2026-12-04).
 
 ## How it works
