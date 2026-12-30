@@ -11,7 +11,7 @@ export default function About() {
   return (
     <>
       <h1>How this site works</h1>
-      <p className="lede">One calendar of trading card game releases, and the cheapest place to pre-order each one in your country.</p>
+      <p className="lede">One calendar of trading card game releases, and what every store in your country charges to pre-order each one.</p>
       <h2>Release dates</h2>
       <p>
         Every date is the release date TCGplayer publishes for the set. When no date is published, the set shows &quot;Date not

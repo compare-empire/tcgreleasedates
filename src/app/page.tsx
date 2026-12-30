@@ -17,7 +17,7 @@ import { SITE } from "@/lib/site";
 export const metadata: Metadata = {
   title: { absolute: "TCG Release Dates 2026–2027 and Pre-Order Prices for Every Card Game" },
   description:
-    "Every upcoming trading card game release in one calendar: Pokémon, Magic, One Piece, Riftbound, Lorcana, Yu-Gi-Oh! and more, with the cheapest place to pre-order each booster box today.",
+    "Every upcoming trading card game release in one calendar: Pokémon, Magic, One Piece, Riftbound, Lorcana, Yu-Gi-Oh! and more, with every store's pre-order price for each booster box today.",
   alternates: { canonical: "/" },
 };
 
@@ -60,7 +60,7 @@ export default function Home() {
             TCG release dates and <span className="show-ink">pre-order prices</span>
           </h1>
           <p className="hero-sub">
-            {up.length} sets coming up across {games.length} card games, with the cheapest store to pre-order each one in your country.
+            {up.length} sets coming up across {games.length} card games, with every store&apos;s pre-order price for each one in your country.
           </p>
           <p className="hero-cta">
             <a className="btn" href="#coming">

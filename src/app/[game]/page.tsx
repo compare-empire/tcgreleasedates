@@ -23,8 +23,8 @@ export function generateMetadata({ params }: { params: { game: string } }): Meta
   return {
     title: `${g.name} Release Dates and Pre-Orders`,
     description: next
-      ? `The next ${g.name} release is ${next.name} on ${longDate(next.releasedOn!)}. Every upcoming ${g.short} set, with the cheapest store to pre-order each one.`
-      : `Upcoming and recent ${g.name} releases, with the cheapest store to buy each one.`,
+      ? `The next ${g.name} release is ${next.name} on ${longDate(next.releasedOn!)}. Every upcoming ${g.short} set, with every store's pre-order price for each one.`
+      : `Upcoming and recent ${g.name} releases, with every store's price for each one.`,
     alternates: { canonical: `/${g.slug}` },
     robots: live.length ? undefined : { index: false, follow: true },
   };
