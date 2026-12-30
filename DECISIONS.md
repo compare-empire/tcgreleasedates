@@ -222,6 +222,20 @@ place of, the gradients, medals and graphics of 25 Dec. The same change on every
 - **Dashboard:** a plain heading, and the tools as a list of names.
 - Plans, prices, what each plan includes, checkout, and every address are unchanged. `tests/premium-quiet.test.ts` keeps the look.
 
+## 2026-12-30 · The item page follows the quick view (owner)
+
+"I want that structure for our item pages as well. Right now we have the best price on the item page. I don't like that ... We don't need to
+have that there. Yeah, have the same format, please."
+
+- Left: the photo and the name, TCGplayer's listings, the price alert. Right: eBay's live listings, the price history, then the price rows. A
+  block with nothing in it is not drawn. A phone reads one column: product, eBay, TCGplayer, history, alert, rows.
+- The best-price box and the jump links are gone. The one-line answer under the name stays (search and AI assistants quote it), with one link
+  down to the price rows.
+- The listings are the quick view's own blocks and data: no new call to eBay or TCGplayer, never a price row, a rank or "the cheapest".
+- Unchanged: addresses, titles, the h1, JSON-LD, the order of the price rows.
+- Here: photo and name left, price rows right. This site holds no live listings and no price history, so those blocks are not drawn; the "Lowest price" fact is gone.
+- `tests/item-page-order.test.ts`.
+
 ## 2026-12-30 · Premium opens at once, a dashboard anyone can see, and a 7-day trial (owner)
 
 "if I hover over it, it should have the drop down, yes, but if I click on it, it should take me to the page"; "Let's give people a 7-day trial ...
