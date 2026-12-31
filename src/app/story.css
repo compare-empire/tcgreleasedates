@@ -1,0 +1,59 @@
+/* The moving blocks of a guide (src/lib/story.ts). Everything is laid out and readable with no motion at all: the animations at the end only
+   change transform, opacity of decoration and (on a computer) blur, are driven by the page's own scroll, and need no script. */
+.gs.gs { --a: var(--gs-accent, #2563eb); --line: color-mix(in srgb, currentColor 16%, transparent); --soft: color-mix(in srgb, currentColor 68%, transparent); margin: 1.75rem 0; max-width: 100%; }
+.gs.gs img { display: block; width: 100%; height: 100%; margin: 0; border: 0; border-radius: 0; object-fit: contain; box-shadow: none; }
+.gs.gs p, .gs.gs h3, .gs.gs ul, .gs.gs ol, .gs.gs li { margin: 0; padding: 0; list-style: none; }
+.gs.gs.gs li { margin: 0; }
+.gs.gs li::before, .gs.gs li::marker { content: none; }
+
+.gs.gs-shelf { overflow: clip; padding: .75rem 0; }
+.gs.gs .gs-row { display: flex; justify-content: center; gap: .75rem; }
+.gs.gs .gs-card { flex: 0 1 9.5rem; min-width: 0; aspect-ratio: 1; padding: .5rem; background: #fff; border: 1px solid var(--line); border-radius: .75rem; }
+@media (max-width: 640px) { .gs.gs .gs-card { flex: 0 0 7rem; } }
+
+.gs.gs-figs { display: grid; grid-template-columns: repeat(auto-fit, minmax(8.5rem, 1fr)); gap: 1rem 1.5rem; border-block: 1px solid var(--line); padding: 1.1rem 0; }
+.gs.gs-figs strong { display: block; font-size: 1.75rem; line-height: 1.15; font-weight: 750; letter-spacing: -.01em; font-variant-numeric: tabular-nums; color: inherit; }
+.gs.gs-figs span { display: block; margin-top: .2rem; font-size: .875rem; line-height: 1.35; color: var(--soft); }
+
+.gs.gs-time { position: relative; }
+.gs.gs .gs-rail { position: absolute; left: .4rem; top: .5rem; bottom: .5rem; width: 3px; border-radius: 3px; background: var(--line); }
+.gs.gs .gs-fill { display: block; width: 100%; height: 100%; border-radius: inherit; background: var(--a); transform-origin: 50% 0; }
+.gs.gs .gs-stop { position: relative; display: grid; grid-template-columns: 8.5rem minmax(0, 1fr); gap: 1.1rem; align-items: center; padding: .9rem 0 .9rem 2rem; }
+.gs.gs .gs-bare { grid-template-columns: minmax(0, 1fr); }
+.gs.gs .gs-dot { position: absolute; left: 0; top: 50%; width: 1rem; height: 1rem; margin-top: -.5rem; border-radius: 50%; background: var(--a); border: 3px solid var(--gs-page, #fff); box-shadow: 0 0 0 1px var(--a); }
+.gs.gs .gs-soon .gs-dot { background: var(--gs-page, #fff); }
+.gs.gs .gs-photo { display: block; aspect-ratio: 1; padding: .5rem; background: #fff; border: 1px solid var(--line); border-radius: .75rem; }
+.gs.gs .gs-when { font-size: .8125rem; line-height: 1.3; font-weight: 700; color: var(--a); }
+.gs.gs .gs-text h3 { margin: .15rem 0 .3rem; font-size: 1.125rem; line-height: 1.3; font-weight: 700; }
+.gs.gs .gs-text p:last-child { line-height: 1.6; }
+@media (max-width: 640px) { .gs.gs .gs-stop { grid-template-columns: 5.25rem minmax(0, 1fr); gap: .85rem; padding-left: 1.6rem; align-items: start; } .gs.gs .gs-bare { grid-template-columns: minmax(0, 1fr); } .gs.gs .gs-photo { padding: .3rem; } .gs.gs .gs-dot { top: 1.6rem; } }
+
+.gs.gs-bars figcaption { margin: 0 0 .9rem; font-size: .875rem; line-height: 1.45; color: var(--soft); text-align: left; }
+.gs.gs-bars li { padding: .5rem 0; }
+.gs.gs .gs-label { display: flex; justify-content: space-between; gap: 1rem; line-height: 1.35; font-size: 1rem; }
+.gs.gs .gs-label strong { flex: none; min-width: max-content; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.gs.gs .gs-track { position: relative; display: block; height: .75rem; margin-top: .35rem; border-radius: .25rem; background: color-mix(in srgb, currentColor 7%, transparent); }
+.gs.gs .gs-bar, .gs.gs .gs-was { position: absolute; inset: 0 auto 0 0; border-radius: .25rem; transform-origin: 0 50%; }
+.gs.gs .gs-bar { background: var(--a); }
+.gs.gs .gs-was { background: color-mix(in srgb, var(--a) 28%, transparent); }
+.gs.gs .gs-note { margin-top: .25rem; font-size: .8125rem; line-height: 1.4; color: var(--soft); }
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) and (animation-range: entry 0% cover 40%) {
+    .gs.gs .gs-fill { animation: gs-draw linear both; animation-timeline: view(block 45% 54%); }
+    .gs.gs .gs-photo { animation: gs-drop linear both; animation-timeline: view(); animation-range: entry 0% cover 38%; }
+    .gs.gs .gs-stop:nth-child(even) .gs-photo { --r: 7deg; }
+    .gs.gs .gs-dot { animation: gs-pop linear both; animation-timeline: view(); animation-range: entry 100% cover 45%; }
+    .gs.gs .gs-bar, .gs.gs .gs-was { animation: gs-grow linear both; animation-timeline: view(); animation-range: entry 0% cover 34%; }
+    .gs.gs .gs-card { animation: gs-float linear both; animation-timeline: view(); animation-range: cover 0% cover 100%; }
+    .gs.gs .gs-c0 { --y: 18px; --r: -4deg; } .gs.gs .gs-c1 { --y: -14px; --r: 3deg; } .gs.gs .gs-c2 { --y: 24px; --r: -2deg; } .gs.gs .gs-c3 { --y: -20px; --r: 4deg; } .gs.gs .gs-c4 { --y: 14px; --r: -3deg; }
+  }
+  @keyframes gs-draw { from { transform: scaleY(0); } }
+  @keyframes gs-drop { from { transform: translateY(-46px) rotate(var(--r, -7deg)) scale(.86); filter: blur(var(--gs-blur, 0px)); } }
+  @keyframes gs-pop { from { transform: scale(.35); } }
+  @keyframes gs-grow { from { transform: scaleX(.04); } }
+  @keyframes gs-float { from { transform: translateY(var(--y)) rotate(var(--r)); } to { transform: translateY(calc(var(--y) * -1)) rotate(calc(var(--r) * -.5)); } }
+}
+/* Blur only on a computer: a phone redraws a blurred photo on every frame. */
+@media (min-width: 1024px) and (hover: hover) { .gs.gs { --gs-blur: 7px; } }
+.gs.gs .gs-text p a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }

@@ -117,7 +117,7 @@ export default function Home() {
         <Calendar sets={up} today={today} byMonth />
         <Subscribe feed="/calendar.ics" what="every release date" />
         <h2>Just released</h2>
-        <p className="muted">Out in the last 60 days, newest first. Prices often fall once a set is in stock.</p>
+        <p className="muted">Out in the last 60 days, newest first. Prices often fall once a set is in stock: <Link href="/guides/do-tcg-pre-order-prices-drop" prefetch={false}>see how far 11 new boxes dropped</Link>.</p>
         <Calendar sets={out} today={today} limit={8} />
       </div>
       <h2 id="games">Every game</h2>

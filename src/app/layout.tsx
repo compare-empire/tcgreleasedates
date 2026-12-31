@@ -1,4 +1,5 @@
 import "./globals.css";
+import "./story.css";
 import "./takeover-kit.css";
 import "@/components/plans/plans.css";
 import "@/components/plans/member.css";
@@ -73,6 +74,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                 How this site works
               </Link>
               .{" "}
+              <Link href="/guides/do-tcg-pre-order-prices-drop" prefetch={false}>
+                Do pre-order prices drop?
+              </Link>{" "}
               <Link href="/contact" prefetch={false}>
                 Contact
               </Link>

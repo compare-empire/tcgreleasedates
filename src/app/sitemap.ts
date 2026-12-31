@@ -8,7 +8,7 @@ import { SITE } from "@/lib/site";
  *  and coming months. Archived and noindex pages never appear, nor product pages, which are hidden from Google alone (lib/window.ts): scripts/indexnow-submit.ts sends Bing those (tests/sitemap.test.ts). */
 export default function sitemap(): MetadataRoute.Sitemap {
   const u = (p: string) => `${SITE.url}${p}`;
-  const out: MetadataRoute.Sitemap = [{ url: u("/") }, { url: u("/about") }, { url: u("/contact") }];
+  const out: MetadataRoute.Sitemap = [{ url: u("/") }, { url: u("/guides/do-tcg-pre-order-prices-drop") }, { url: u("/about") }, { url: u("/contact") }];
   for (const g of gamesWithPages()) if (setsOfGame(g).length) out.push({ url: u(`/${g.slug}`) });
   for (const s of liveSets()) {
     if (!isSetIndexable(s)) continue;
