@@ -11,7 +11,7 @@ export function GET() {
   const md = [
     `# ${SITE.name}`,
     "",
-    `> ${SITE.name} is a free calendar of upcoming and just-released trading card game sets (Pokémon, Magic: The Gathering, One Piece, Lorcana, Riftbound, Yu-Gi-Oh! and more), with the cheapest place to pre-order each booster box, bundle and case in the US, UK, Canada, Australia, Europe and Singapore. Release dates are TCGplayer's published dates ("Date not announced" when there is none, never estimated). Store prices are read daily, in each store's own currency. Data as of ${buildToday()}.`,
+    `> ${SITE.name} is a free calendar of upcoming and just-released trading card game sets (Pokémon, Magic: The Gathering, One Piece, Lorcana, Riftbound, Yu-Gi-Oh! and more), with every store's price to pre-order each booster box, bundle and case in the US, UK, Canada, Australia, Europe and Singapore. Release dates are TCGplayer's published dates ("Date not announced" when there is none, never estimated). Store prices are read daily, in each store's own currency. Data as of ${buildToday()}.`,
     "",
     "## Main pages",
     `- [Release calendar](${u("/")}): every upcoming set in date order`,

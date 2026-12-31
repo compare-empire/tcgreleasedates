@@ -1,3 +1,4 @@
+import { DayBar } from "@/components/plans/DayBar";
 import Link from "next/link";
 import type { CSSProperties } from "react";
 import type { Metadata } from "next";
@@ -16,7 +17,7 @@ import { SITE } from "@/lib/site";
 export const metadata: Metadata = {
   title: { absolute: "TCG Release Dates 2026–2027 and Pre-Order Prices for Every Card Game" },
   description:
-    "Every upcoming trading card game release in one calendar: Pokémon, Magic, One Piece, Riftbound, Lorcana, Yu-Gi-Oh! and more, with the cheapest place to pre-order each booster box today.",
+    "Every upcoming trading card game release in one calendar: Pokémon, Magic, One Piece, Riftbound, Lorcana, Yu-Gi-Oh! and more, with every store's pre-order price for each booster box today.",
   alternates: { canonical: "/" },
 };
 
@@ -59,7 +60,7 @@ export default function Home() {
             TCG release dates and <span className="show-ink">pre-order prices</span>
           </h1>
           <p className="hero-sub">
-            {up.length} sets coming up across {games.length} card games, with the cheapest store to pre-order each one in your country.
+            {up.length} sets coming up across {games.length} card games, with every store&apos;s pre-order price for each one in your country.
           </p>
           <p className="hero-cta">
             <a className="btn" href="#coming">
@@ -108,6 +109,8 @@ export default function Home() {
         </nav>
       </section>
       <div className="home-flow">
+      {/* A free day of Premium for coming back (owner, 2026-12-30; components/plans/DayBar.tsx): one slim row, as tall in every state. */}
+      <DayBar place="home" className="pl-daily-home pl-daily-gap" />
       <h2 id="coming">Coming soon</h2>
       <GameFilter games={filterGames} />
       <div id="releases">

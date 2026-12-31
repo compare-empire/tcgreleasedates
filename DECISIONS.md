@@ -232,3 +232,72 @@ here, `/guides/do-tcg-pre-order-prices-drop`; the site otherwise stays as small 
 - It must build after those sets leave the calendar: a set no longer live loses its link and its row, never the page (`tests/guide.test.ts`).
 - `src/lib/story.ts` and `src/app/story.css`: plain HTML and CSS scroll timelines, no script. The class prefix is `gs` because `st` is
   this site's stock label.
+
+## 2026-12-30 · The item page follows the quick view (owner)
+
+"I want that structure for our item pages as well. Right now we have the best price on the item page. I don't like that ... We don't need to
+have that there. Yeah, have the same format, please."
+
+- Left: the photo and the name, TCGplayer's listings, the price alert. Right: eBay's live listings, the price history, then the price rows. A
+  block with nothing in it is not drawn. A phone reads one column: product, eBay, TCGplayer, history, alert, rows.
+- The best-price box and the jump links are gone. The one-line answer under the name stays (search and AI assistants quote it), with one link
+  down to the price rows.
+- The listings are the quick view's own blocks and data: no new call to eBay or TCGplayer, never a price row, a rank or "the cheapest".
+- Unchanged: addresses, titles, the h1, JSON-LD, the order of the price rows.
+- Here: photo and name left, price rows right. This site holds no live listings and no price history, so those blocks are not drawn; the "Lowest price" fact is gone.
+- `tests/item-page-order.test.ts`.
+
+## 2026-12-30 · Premium opens at once, a dashboard anyone can see, and a 7-day trial (owner)
+
+"if I hover over it, it should have the drop down, yes, but if I click on it, it should take me to the page"; "Let's give people a 7-day trial ...
+we can just say like $0 today"; "a premium dashboard that even non-premium users can see ... a really cool scroll animation"; "it just says my
+watches. It doesn't have any details there."
+
+- The header's Premium is a plain link to `/premium` for everyone. A mouse over it still shows the list; a visitor's Silver lines there open that
+  feature on the dashboard, which says what it does and how to get it.
+- `/premium` opens with the trial button, then every feature with its icon, then the scroll show (`components/plans/PremiumShow.tsx`): one feature
+  at a time on a still stage, moved by opacity and transform (soft focus on a computer only), drawn plainly under reduced motion. Its figures are the shops' own prices.
+- The trial is 7 days, card required, one per person, on Silver and Gold, given by RiftCompare's shared checkout, which also tells us when an
+  account has had it. This replaces "no trials" (11 December).
+- Locked controls lead straight to `/premium`. The signed-out alerts page says what alerts do, what is free and both ways in. One line about
+  Premium follows a set alert (and the deals list, where there is one). No new pop-up.
+- The collection is free, so it is no longer sold as a Premium feature. `tests/premium-open.test.ts`.
+
+## 2026-12-30: Premium in the phone menu opens the page
+
+The live check after the Premium release found that on sites whose phone header has no Premium link, pressing "Premium" in the phone menu
+still only opened a list. The owner asked for the page ("if I click on it, it should take me to the page"), so the word is now a link to
+`/premium` and only the arrow beside it opens the list (`PremiumMenuList`, `tests/premium-menu-phone.test.ts`).
+
+## 2026-12-30: A free day of Premium for coming back (owner)
+
+Bill: "we need a better loyalty system [...] there should be like a progress bar towards like 1 day of premium, and they can claim it".
+
+- One slim row (`components/plans/DayBar.tsx`) shows the points toward a day of Premium, today's check-in and the claim: on the home page under the
+  ads, on the account page and on the Premium pages. 28 points is a day (seven check-ins in a row), one a week at most. The rules live with
+  the shared account service (TCGEmpire `lib/loyalty.ts`, DECISIONS.md same date); this site only draws them and keeps no balance.
+- `DayBar.tsx` and `day-bar.css` are the same file on every site with accounts; only `day-bar-adapter.ts` differs. Change all of them.
+- Nothing opens by itself and nothing is checked in without a press. The page is served with the signed-out row, and every state is as tall.
+  The answer is kept in the browser for an hour, so it costs at most one request an hour and only for someone signed in. A dot on the
+  account link says today's check-in is waiting.
+- Points are never given for pressing an eBay, Amazon or TCGplayer link: Amazon's programme bans it and eBay has not approved it.
+- `tests/day-bar.test.ts`.
+
+## 2026-12-30: No page spotlights the best price or the store that has it
+
+Bill: "we should not have like an area ... spotlighting the best price, like buy from, like cheapest at this site ... It should be like a
+non-biased price row where you have all the price rows, and we still just have eBay and TCG Play at the very top."
+
+- The product page's answer line named the cheapest US store. It now gives the lowest price, how many sellers have it and the day, and points
+  at the table. The same line is the FAQ answer. The site's own description says "every store's price", not "the cheapest store".
+- Only the price rows name stores. `tests/no-price-spotlight.test.ts`.
+
+## 2026-12-30 · The Premium page has one order (owner: "the scroll organisation is messy")
+
+Every feature was told twice before the plans, and the plans started more than six screens down on a computer. The page is now, on every site:
+
+- The offer with the price note; "What Premium does"; the four plans; "Not ready for a plan?" (the ways in without one); "Every feature, by plan" with the
+  folded comparison under it; the questions. One heading each, one gap between them.
+- The scroll show keeps the list of its features in view and changes only what is inside one still card. One feature leaves before the next arrives, and each
+  takes about half a screen of scroll. A screen under 620px high, no scripts or reduced motion: plain cards one under the other.
+- `PremiumShow.tsx` and `show.css` are the same files on every site (OP Compare's import differs). `tests/premium-open.test.ts` pins the order.

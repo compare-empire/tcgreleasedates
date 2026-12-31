@@ -18,6 +18,9 @@ Compare Empire sister sites' data. Read `README.md`, then `DECISIONS.md`. It is 
 - **Static only**: `generateStaticParams` + `dynamicParams = false`, no `revalidate`, no request reads, `prefetch={false}`
   (`tests/cost-rules.test.ts`). A link's own picture (what Reddit, Discord and X draw) is a static file too, drawn once at the daily
   build from TCGplayer's photos (`src/lib/link-picture.tsx`, `tests/link-pictures.test.ts`), never on request.
+- **Product page (owner, 2026-12-30, the quick view's order):** photo and name left, price rows right, no lowest-price box. `tests/item-page-order.test.ts`.
+- **No best-price spotlight (owner, 2026-12-30):** no box, bar, button, sentence or title names ONE store as the cheapest or the place to buy; say
+  "From $X, N sellers". Only the price rows name stores. `tests/no-price-spotlight.test.ts`.
 - **Links**: buy links go straight to the store, TCGplayer or eBay with our tags (`src/lib/affiliate.ts`). A page
   carries at most ONE link to another Compare Empire site, in the footer. This site is on the trading-card side.
 
