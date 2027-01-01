@@ -333,14 +333,6 @@
    "setName": "Legacy",
    "line": "rb"
   },
-  "tales-of-series-booster-box": {
-   "slug": "tales-of-series-booster-box",
-   "name": "Tales of SERIES Booster Box",
-   "type": "Booster Box",
-   "setSlug": "tales-of-series",
-   "setName": "Tales of SERIES",
-   "line": "ws"
-  },
   "legends-awaken-booster-box": {
    "slug": "legends-awaken-booster-box",
    "name": "Legends Awaken Booster Box",
