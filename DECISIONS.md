@@ -301,3 +301,11 @@ Every feature was told twice before the plans, and the plans started more than s
 - The scroll show keeps the list of its features in view and changes only what is inside one still card. One feature leaves before the next arrives, and each
   takes about half a screen of scroll. A screen under 620px high, no scripts or reduced motion: plain cards one under the other.
 - `PremiumShow.tsx` and `show.css` are the same files on every site (OP Compare's import differs). `tests/premium-open.test.ts` pins the order.
+
+## 2027-01-01: The region row is on the phone home page (owner)
+
+Owner: "On mobile phone we should include the region switcher on the home page to pick a region".
+
+- The home had no region row on a phone. It now has one line under the search: flag and code, every region in view.
+- `globals.css` `region-strip` is the same block on every site; the header keeps its own region menu. Nothing changes at 640px and up.
+  `tests/phone-region-row.test.ts`.
