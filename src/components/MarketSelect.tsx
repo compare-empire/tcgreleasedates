@@ -1,29 +1,18 @@
 "use client";
-import { useEffect, useState } from "react";
+import { pickRegion, useRegionPick } from "@/lib/use-region-pick";
 import { MARKETS, MARKET_LABEL, type Market } from "@/lib/types";
 
 /** The visitor's market: chosen in the browser (their pick, else their time zone; layout.tsx's head script), never by
  *  the server, so every page stays one static file. Every market's prices are in the HTML; CSS shows one. */
 export function MarketSelect() {
-  const [mk, setMk] = useState<Market>("US");
-  useEffect(() => {
-    const cur = document.documentElement.dataset.mk as Market | undefined;
-    if (cur && MARKETS.includes(cur)) setMk(cur);
-  }, []);
+  const mk = useRegionPick("US");
   return (
     <label className="mksel">
       <span className="sr">Your market</span>
       <select
         id="market"
         value={mk}
-        onChange={(e) => {
-          const m = e.target.value as Market;
-          setMk(m);
-          document.documentElement.dataset.mk = m;
-          try {
-            localStorage.setItem("trd:mk", m);
-          } catch {}
-        }}
+        onChange={(e) => pickRegion(e.target.value as Market)}
       >
         {MARKETS.map((m) => (
           <option key={m} value={m}>

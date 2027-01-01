@@ -13,6 +13,7 @@ import { hasProductPage } from "@/lib/window";
 import { JsonLd } from "@/components/JsonLd";
 import { buildToday, gamesWithPages, releasedSets, setsOfGame, upcomingSets } from "@/lib/data";
 import { SITE } from "@/lib/site";
+import { RegionStrip } from "@/components/RegionStrip";
 
 export const metadata: Metadata = {
   title: { absolute: "TCG Release Dates 2026–2027 and Pre-Order Prices for Every Card Game" },
@@ -62,6 +63,8 @@ export default function Home() {
           <p className="hero-sub">
             {up.length} sets coming up across {games.length} card games, with every store&apos;s pre-order price for each one in your country.
           </p>
+          {/* The region row, phones only (owner, 2027-01-01): one line under the search, globals.css `region-strip`. */}
+          <RegionStrip />
           <p className="hero-cta">
             <a className="btn" href="#coming">
               See what is coming
