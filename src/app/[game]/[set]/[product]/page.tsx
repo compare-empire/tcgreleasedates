@@ -1,3 +1,4 @@
+import { PremiumLine } from "@/components/plans/PremiumLine";
 import { ReleaseShare } from "@/components/ReleaseShare";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -142,6 +143,7 @@ export default function ProductPage({ params }: { params: { game: string; set: s
         <section className="item-main" data-item="main">
           <h2>{up ? "Where to pre-order it" : "Where to buy it"}</h2>
           <PriceTable product={p} ebayQuery={`${g.ebay} ${s.name} ${p.type ?? ""}`.trim()} placement="product" limit={10} />
+          <PremiumLine at="item" />
           <p className="note">
             Every store we found{up ? " taking pre-orders" : " selling it"}, cheapest first. Prices are each store&apos;s item price in its own
             currency, before shipping, from {storeName("tcgplayer")} and the stores we read every day. A store&apos;s pre-order can ship a few
