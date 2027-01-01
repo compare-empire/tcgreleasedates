@@ -40,8 +40,11 @@ export function generateMetadata({ params }: { params: { game: string; set: stri
       us.length ? ` From ${money(us[0][1], "US")} in the US across ${sellersIn(p, "US")} sellers.` : ""
     } Compare every store${up ? " taking pre-orders" : ""}, cheapest first.`,
     alternates: { canonical: path },
+    // "none" is Google's own word for noindex, nofollow, and it is written that way on purpose (2027-01-01): Brave, whose search answers for
+    // Claude, finds pages through its browser and drops any page whose <head> holds the letters "noindex", whoever they are addressed to
+    // (brave/web-discovery-project, "no-index check"). So never spell it out here. DECISIONS.md, 2027-01-01.
     // Open to every engine but Google (lib/window.ts PRODUCTS_HIDDEN_FROM_GOOGLE); a game with its own site of ours, to none.
-    robots: !isProductIndexable(s) ? { index: false, follow: true } : PRODUCTS_HIDDEN_FROM_GOOGLE ? { index: true, follow: true, googleBot: { index: false, follow: true } } : undefined,
+    robots: !isProductIndexable(s) ? { index: false, follow: true } : PRODUCTS_HIDDEN_FROM_GOOGLE ? { index: true, follow: true, googleBot: "none" } : undefined,
     // A link shows the product itself, TCGplayer's own photo; without one the page keeps its set's picture (opengraph-image.tsx).
     ...(photo ? { openGraph: { siteName: SITE.name, type: "website", locale: "en", url: path, images: [{ url: photo, alt: p.name }] }, twitter: { card: "summary_large_image", images: [photo] } } : {}),
   };

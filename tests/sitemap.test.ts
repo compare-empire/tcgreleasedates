@@ -28,6 +28,15 @@ test("no product page is on Google's list; the ones other engines may list go to
       assert.equal(bing.has(path), isProductIndexable(s), path);
     }
   }
-  assert.match(readFileSync("src/app/[game]/[set]/[product]/page.tsx", "utf8"), /googleBot: \{ index: false, follow: true \}/);
+  assert.match(readFileSync("src/app/[game]/[set]/[product]/page.tsx", "utf8"), /googleBot: "none"/);
   assert.match(readFileSync("scripts/indexnow-submit.ts", "utf8"), /productPagesNotForGoogle\(\)/);
+});
+
+test("the Google-only tag never spells out noindex: Brave (Claude's search) drops a page whose <head> holds the word", () => {
+  const files = ["src/app/[game]/[set]/[product]/page.tsx"];
+  for (const f of files) {
+    const code = readFileSync(f, "utf8").split("\n").filter((l) => !/^\s*(\/\/|\*|\/\*)/.test(l)).join("\n");
+    assert.match(code, /googleBot: "none"/, f);
+    assert.doesNotMatch(code, /googleBot: \{ index: false|name="googlebot" content="noindex/, f);
+  }
 });
