@@ -12,6 +12,7 @@ import { longDate, plural } from "@/lib/format";
 import { MARKET_LABEL, type ReleaseSet } from "@/lib/types";
 import { SITE } from "@/lib/site";
 import { sealedTier } from "@/lib/sealed-rank";
+import { RegionLine } from "@/components/RegionLine";
 
 export const dynamicParams = false;
 export function generateStaticParams() {
@@ -107,6 +108,7 @@ export default function SetPage({ params }: { params: { game: string; set: strin
         {sellers(s)} {sellers(s) === 1 ? "seller" : "sellers"} in {markets.length === 1 ? MARKET_LABEL[markets[0]] : `${markets.length} countries`} list its {plural(s.products.length, "product")}
         {up ? " on pre-order" : ""}.
       </p>
+      <RegionLine />
       <dl className="facts">
         <div>
           <dt>Release date</dt>

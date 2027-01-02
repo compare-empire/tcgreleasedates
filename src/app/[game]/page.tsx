@@ -9,6 +9,7 @@ import { gameBySlug } from "@/lib/games";
 import { isUpcoming } from "@/lib/window";
 import { longDate } from "@/lib/format";
 import { SITE } from "@/lib/site";
+import { RegionLine } from "@/components/RegionLine";
 
 export const dynamicParams = false;
 export function generateStaticParams() {
@@ -60,6 +61,7 @@ export default function GamePage({ params }: { params: { game: string } }) {
           ? `${up.length} ${g.short} ${up.length === 1 ? "release is" : "releases are"} coming up. Each one links to every store that has it on pre-order, cheapest first.`
           : `No new ${g.short} set is announced with a date yet. Recent releases are below.`}
       </p>
+      <RegionLine />
       {up.length ? (
         <>
           <h2>Upcoming {g.short} releases</h2>

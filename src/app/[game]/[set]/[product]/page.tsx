@@ -12,6 +12,7 @@ import { PRODUCTS_HIDDEN_FROM_GOOGLE, daysFrom, isUpcoming, sellersIn } from "@/
 import { longDate, money, photoAt } from "@/lib/format";
 import type { ReleaseProduct } from "@/lib/types";
 import { SITE } from "@/lib/site";
+import { RegionLine } from "@/components/RegionLine";
 
 export const dynamicParams = false;
 export function generateStaticParams() {
@@ -145,6 +146,7 @@ export default function ProductPage({ params }: { params: { game: string; set: s
         </div>
         <section className="item-main" data-item="main">
           <h2>{up ? "Where to pre-order it" : "Where to buy it"}</h2>
+          <RegionLine place="prices" />
           <PriceTable product={p} ebayQuery={`${g.ebay} ${s.name} ${p.type ?? ""}`.trim()} placement="product" limit={10} />
           <PremiumLine at="item" />
           <p className="note">

@@ -382,3 +382,13 @@ Bill, 2 January 2027: "EVEN IF THERE ISNT A PRICE - THE TOP THREE ROWS SHOULD BE
 - Europe and Singapore had no eBay row at all (we hold no tracking number for eBay there): they now get a tagged eBay.com search. Singapore has no Amazon programme, so no Amazon row.
 - Amazon is a tagged search with no price of its own, and the footer now carries Amazon's own disclosure line, which its terms ask for.
 - One button, two colours, same words: `lib/buy-button.ts`, pinned by `tests/three-rows.test.ts`.
+
+## 2027-01-02: small region switches where prices are read
+
+Bill: "there should be some more small areas that helps the users switch regions in our websites". The header and the home page had the switch; someone who
+landed on a list, an item or a quick view had to scroll back up for it. `src/components/RegionLine.tsx` is one line, a flag and the region's name with the browser's own
+menu behind it, and it now stands on lists, by the price rows, in the quick view and in the footer wherever one was missing. It is 5 files here.
+
+- The choices are the site's own `MARKETS`: a region added or closed changes every switch with no edit.
+- It uses the header's own way of switching, so the pick is remembered and the page reprices or moves to the same page in that region.
+- Never a pop-up, a banner or a heading, and no price is converted. 32px to the eye, 44px to a finger.
