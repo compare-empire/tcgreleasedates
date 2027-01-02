@@ -28,10 +28,9 @@ export function tcgplayerUrl(url: string, sub: string): string {
   return `${TCGPLAYER_IMPACT_LINK}?subId1=${tag}&sharedid=${tag}&u=${encodeURIComponent(url)}`;
 }
 
-/** A tagged eBay search in the market's own eBay, or null where we have no eBay rotation. */
-export function ebaySearchUrl(query: string, market: Market, sub: string): string | null {
-  const e = EBAY_HOST[market];
-  if (!e) return null;
+/** A tagged eBay search in the market's own eBay; eBay.com where we have no rotation of its own (Europe, Singapore). */
+export function ebaySearchUrl(query: string, market: Market, sub: string): string {
+  const e = EBAY_HOST[market] ?? EBAY_HOST.US!;
   const u = new URL(`https://${e.host}/sch/i.html`);
   u.searchParams.set("_nkw", query);
   u.searchParams.set("LH_BIN", "1");
@@ -60,4 +59,18 @@ export function storeUrl(url: string): string {
 /** The tagged destination of one price row. */
 export function rowUrl(source: string, url: string, sub: string): string {
   return source === "tcgplayer" ? tcgplayerUrl(url, sub) : storeUrl(url);
+}
+
+// Amazon (owner, 2027-01-02: TCGplayer, eBay and Amazon open every price table, with or without a price): a tagged search of the market's own
+// Amazon, never a price. A tag earns only on its own store. Singapore has no Associates programme, so no row there.
+const AMAZON_STORE: Partial<Record<Market, { host: string; tag: string }>> = {
+  US: { host: "www.amazon.com", tag: "riftcompare-20" },
+  AU: { host: "www.amazon.com.au", tag: "compareempire-22" },
+  UK: { host: "www.amazon.co.uk", tag: "compareempi03-21" },
+  CA: { host: "www.amazon.ca", tag: "compareempire-20" },
+  EU: { host: "www.amazon.de", tag: "compareempire-21" },
+};
+export function amazonSearchUrl(query: string, market: Market): string | null {
+  const s = AMAZON_STORE[market];
+  return s ? `https://${s.host}/s?k=${encodeURIComponent(query)}&tag=${encodeURIComponent(s.tag)}` : null;
 }

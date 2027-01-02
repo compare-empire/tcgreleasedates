@@ -63,7 +63,7 @@ html:not([data-mk]) .mk-US,html[data-mk=US] .mk-US,html[data-mk=UK] .mk-UK,html[
 .prod h3 a{color:var(--ink);text-decoration:none}
 .prod h3 a:hover{color:var(--acc)}
 .rows{list-style:none;margin:8px 0 0;padding:0}
-.row{display:grid;grid-template-columns:minmax(0,1fr) auto 96px 52px;gap:10px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line);font-size:15px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) auto 96px 176px;gap:10px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line);font-size:15px}
 .who{font-weight:600;overflow-wrap:anywhere}
 .low{margin-left:8px;font-size:12px;font-weight:700;color:var(--in);background:var(--inb);padding:1px 6px;border-radius:4px;white-space:nowrap}
 .ad{font-size:11px;font-weight:600;color:var(--mut);border:1px solid var(--line);padding:0 4px;border-radius:3px;margin-left:4px}
@@ -71,8 +71,10 @@ html:not([data-mk]) .mk-US,html[data-mk=US] .mk-US,html[data-mk=UK] .mk-UK,html[
 .st.pre{color:var(--pre);background:var(--preb);padding:1px 7px;border-radius:4px;font-weight:600}
 .st.in{color:var(--in);background:var(--inb);padding:1px 7px;border-radius:4px;font-weight:600}
 .amt{text-align:right;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
-.go{display:inline-block;text-align:center;font-size:14px;font-weight:700;padding:6px 0;border-radius:6px;background:var(--acc);color:#fff;text-decoration:none}
-.go:hover{background:var(--acc2);color:#fff}
+.go{display:inline-block;text-align:center;font-size:14px;font-weight:700;padding:6px 8px;border-radius:6px;line-height:1.2;text-decoration:none}
+/* TCGplayer, eBay and Amazon green, every other store grey (owner, 2027-01-02) */
+.go.btn-buy{background:#15803d;color:#fff}.go.btn-buy:hover{background:#166534;color:#fff}
+.go.btn-store{background:#e7e9f0;color:#16171d}.go.btn-store:hover{background:#d9dce6;color:#16171d}
 .morelink{display:inline-block;font-size:14px;padding:10px 0}
 .none{font-size:15px;color:var(--mut);margin:8px 0}
 .faq dt{font-weight:700;margin-top:16px}
@@ -93,7 +95,7 @@ nav.main a{white-space:nowrap;flex:none}
 .day b{font-size:24px}
 .prod{grid-template-columns:72px minmax(0,1fr);gap:12px}
 .prod img{width:72px;height:72px}
-.row{grid-template-columns:minmax(0,1fr) auto 46px;font-size:14px}
+.row{grid-template-columns:minmax(0,1fr) auto 98px;font-size:14px}
 .row .st{grid-column:1;grid-row:2;justify-self:start}
 .row .amt{grid-column:2;grid-row:1/3}
 .row .go{grid-column:3;grid-row:1/3}
@@ -188,7 +190,7 @@ main details:not(.fold)>summary{padding:10px 0;cursor:pointer;font-weight:600}
 .subscribe{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px 24px;margin:28px 0 8px;padding:18px 20px;border-radius:14px;background:var(--soft)}
 .subscribe p{margin:0}.subscribe p b{display:block;font-size:18px}.subscribe p span{font-size:15px}
 .subs-go{display:flex;flex-wrap:wrap;gap:10px}.subs-go .btn{background:#fff}
-.row.plain{grid-template-columns:minmax(0,1fr) auto 52px}
+.row.plain{grid-template-columns:minmax(0,1fr) auto 176px}
 .same{margin:10px 0 0;font-size:14px;color:var(--mut)}
 .prod.lead{grid-template-columns:200px minmax(0,1fr);gap:32px;margin-top:20px}.prod.lead img{width:200px;height:200px;background:none}
 .plainlist{list-style:none;padding:0;margin:0}.plainlist li{padding:10px 0;border-bottom:1px solid var(--line)}
@@ -206,7 +208,7 @@ header.top .wrap{display:flex}
 .prod,.prod.lead{display:block}
 .prod img{float:left;margin:0 14px 10px 0}.prod.lead img{float:none;display:block;width:180px;height:180px;margin:0 auto 14px}
 .prod div.mk{clear:both}
-.row.plain .amt{grid-row:1}.row.plain .go{grid-row:1}
+.row.plain{grid-template-columns:minmax(0,1fr) auto 98px}.row.plain .amt{grid-row:1}.row.plain .go{grid-row:1}
 .subs-go{width:100%}
 .brand{font-size:16px}.subs-go .btn{flex:1 1 auto}
 }

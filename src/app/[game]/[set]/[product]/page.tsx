@@ -148,7 +148,7 @@ export default function ProductPage({ params }: { params: { game: string; set: s
           <PriceTable product={p} ebayQuery={`${g.ebay} ${s.name} ${p.type ?? ""}`.trim()} placement="product" limit={10} />
           <PremiumLine at="item" />
           <p className="note">
-            Every store we found{up ? " taking pre-orders" : " selling it"}, cheapest first. Prices are each store&apos;s item price in its own
+            Every store we found{up ? " taking pre-orders" : " selling it"}: TCGplayer, eBay and Amazon, then the stores cheapest first. Prices are each store&apos;s item price in its own
             currency, before shipping, from {storeName("tcgplayer")} and the stores we read every day. A store&apos;s pre-order can ship a few
             days either side of the release date.
           </p>

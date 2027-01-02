@@ -26,6 +26,6 @@ test("every next/link opts out of prefetch", () => {
 
 test("the sitemap and pages never claim an eBay price", () => {
   const pt = fs.readFileSync("src/components/PriceTable.tsx", "utf8");
-  assert.match(pt, /See eBay/);
+  assert.match(pt, /checkRow\("ebay", "eBay", ebay\)/);
   assert.doesNotMatch(fs.readFileSync("scripts/sync.ts", "utf8"), /source === "ebay"\) return \[/);
 });
