@@ -4,6 +4,7 @@ import type { Metadata } from "next";
 import { Calendar } from "@/components/Calendar";
 import { buildToday, gameOf, monthDates, setsInMonth } from "@/lib/data";
 import { monthFromSlug, monthSlug, longDate } from "@/lib/format";
+import { RegionLine } from "@/components/RegionLine";
 
 export const dynamicParams = false;
 export function generateStaticParams() {
@@ -38,6 +39,7 @@ export default function MonthPage({ params }: { params: { month: string } }) {
       </div>
       <h1>TCG releases in {m.label}</h1>
       <p className="lede">Every trading card game set we follow that releases in {m.label}, by date.</p>
+      <RegionLine />
       {live.length ? <Calendar sets={live} today={buildToday()} /> : null}
       {archived.length ? (
         <>

@@ -16,6 +16,7 @@ import { SiteTakeover } from "@/components/SiteTakeover";
 import { SITE } from "@/lib/site";
 import { dataInfo, gamesWithPages } from "@/lib/data";
 import { longDate } from "@/lib/format";
+import { RegionLine } from "@/components/RegionLine";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE.url),
@@ -67,6 +68,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <main className="wrap">{children}</main>
         <footer className="foot">
           <div className="wrap">
+            <RegionLine place="footer" />
             <p>
               Release dates are TCGplayer&apos;s published dates. Prices are each store&apos;s own, in its own currency, checked{" "}
               {longDate(checked)}. Some links are affiliate links: we may earn a commission, and it never changes a price. As an Amazon Associate we earn from qualifying purchases.{" "}
