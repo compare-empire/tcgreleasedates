@@ -1,5 +1,6 @@
 import { BuyLink } from "./BuyLink";
-import { ebaySearchUrl, rowUrl, subId } from "@/lib/affiliate";
+import { amazonSearchUrl, ebaySearchUrl, rowUrl, subId, tcgplayerUrl } from "@/lib/affiliate";
+import { DEAL_LABEL, buyButtonClass, checkButtonLabel } from "@/lib/buy-button";
 import { money } from "@/lib/format";
 import { storeName } from "@/lib/data";
 import { MARKETS, MARKET_LABEL, type Market, type ReleaseProduct } from "@/lib/types";
@@ -12,8 +13,8 @@ function status(flags: number): { text: string; cls: string } {
   return { text: "Sold out", cls: "st out" };
 }
 
-/** One product's price rows for every market (CSS shows the visitor's). TCGplayer first when it prices the product, then
- *  a tagged eBay search (no eBay price is ever claimed), then the stores by price. Sold-out rows go last. */
+/** One product's price rows for every market (CSS shows the visitor's). TCGplayer, eBay and Amazon always open it (owner, 2027-01-02), a
+ *  tagged search where there is no price (no eBay or Amazon price is ever claimed), then the stores by price. Sold-out rows go last. */
 export function PriceTable({ product, ebayQuery, placement, limit, moreHref }: { product: ReleaseProduct; ebayQuery: string; placement: string; limit: number; moreHref?: string }) {
   return (
     <>
@@ -32,6 +33,8 @@ function MarketRows({ m, product, ebayQuery, placement, limit, moreHref }: { m: 
   const lowest = live[0]?.[1];
   const sub = subId(m, placement, product.id);
   const ebay = ebaySearchUrl(ebayQuery, m, sub);
+  const amazon = amazonSearchUrl(ebayQuery, m);
+  const tcgPage = product.tcgUrl ?? `https://www.tcgplayer.com/product/${product.id}`;
   const ordered = [...(tcg ? [tcg] : []), ...stores];
   const head = ordered.slice(0, limit);
   const rest = ordered.slice(limit);
@@ -50,30 +53,33 @@ function MarketRows({ m, product, ebayQuery, placement, limit, moreHref }: { m: 
         </span>
         {same ? null : <span className={s.cls}>{s.text}</span>}
         <span className="amt">{money(o[1], m)}</span>
-        <BuyLink href={rowUrl(o[0], o[3], sub)} source={o[0]} market={m} placement={placement} paid={paid} className="go">
-          link
+        <BuyLink href={rowUrl(o[0], o[3], sub)} source={o[0]} market={m} placement={placement} paid={paid} className={`go ${buyButtonClass(o[0])}`}>
+          {DEAL_LABEL}
         </BuyLink>
       </li>
     );
   };
+  // A row with no price: the seller's own search, tagged.
+  const checkRow = (source: string, name: string, href: string) => (
+    <li className={same ? "row plain" : "row"} data-check-row={source}>
+      <span className="who">
+        {name} <span className="ad">Ad</span>
+      </span>
+      {same ? null : <span className="st" />}
+      <span className="amt muted">–</span>
+      <BuyLink href={href} source={source} market={m} placement={placement} paid className={`go ${buyButtonClass(source)}`}>
+        {checkButtonLabel(source)}
+      </BuyLink>
+    </li>
+  );
   return (
     <div className={`mk mk-${m}`}>
       {live.length === 0 ? <p className="none">No store in {/^U/.test(m) || m === "EU" ? "the " : ""}{MARKET_LABEL[m]} lists it in stock or on pre-order right now.</p> : null}
       {same && live.length > 1 ? <p className="same"><span className={status(live[0][2]).cls}>{same}</span> at {live.length} sellers, cheapest first</p> : null}
       <ul className="rows">
-        {head.slice(0, tcg ? 1 : 0).map(row)}
-        {ebay ? (
-          <li className={same ? "row plain" : "row"}>
-            <span className="who">
-              eBay <span className="ad">Ad</span>
-            </span>
-            {same ? null : <span className="st">Listings</span>}
-            <span className="amt muted">See eBay</span>
-            <BuyLink href={ebay} source="ebay" market={m} placement={placement} paid className="go">
-              link
-            </BuyLink>
-          </li>
-        ) : null}
+        {tcg ? row(tcg, 0) : checkRow("tcgplayer", "TCGplayer", tcgplayerUrl(tcgPage, sub))}
+        {checkRow("ebay", "eBay", ebay)}
+        {amazon ? checkRow("amazon", "Amazon", amazon) : null}
         {head.slice(tcg ? 1 : 0).map(row)}
       </ul>
       {rest.length > 0 ? (

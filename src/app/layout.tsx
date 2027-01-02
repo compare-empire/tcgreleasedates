@@ -69,7 +69,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <div className="wrap">
             <p>
               Release dates are TCGplayer&apos;s published dates. Prices are each store&apos;s own, in its own currency, checked{" "}
-              {longDate(checked)}. Some links are affiliate links: we may earn a commission, and it never changes the order.{" "}
+              {longDate(checked)}. Some links are affiliate links: we may earn a commission, and it never changes a price. As an Amazon Associate we earn from qualifying purchases.{" "}
               <Link href="/about" prefetch={false}>
                 How this site works
               </Link>

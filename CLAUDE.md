@@ -7,7 +7,7 @@ Compare Empire sister sites' data. Read `README.md`, then `DECISIONS.md`. It is 
 
 - **Data only from TCG Prices' public files**, matched by TCGplayer product id (`scripts/sync.ts`). Never visit a store,
   never match by title, never add a database. Never edit `data/` by hand.
-- **Never an eBay price**, never a converted price, never a sold-out or stale row. eBay is a tagged search row.
+- **Never an eBay price**, never a converted price, never a sold-out or stale row. eBay and Amazon are tagged search rows.
 - **Never invent a release date.** A date is TCGplayer's published one, or "Date not announced".
 - **Small on purpose.** A set is indexable only in the window (upcoming or released 60 days ago or less) with a product
   2+ sellers price in one market; a product page needs a main sealed type (`PAGE_TYPES`) and 2+ sellers in one market.
@@ -29,6 +29,13 @@ Compare Empire sister sites' data. Read `README.md`, then `DECISIONS.md`. It is 
 Production builds only a commit whose SUBJECT carries `[deploy]` (`scripts/vercel-ignore-build.sh`). The daily data
 commit (`data: daily prices [deploy]`) is the one build a day. "Push to prod" means land on `main` and ride it.
 `claude/*` branches never deploy.
+
+## Three rows first, one button (owner, 2027-01-02)
+
+"CAN WE MAKE THE BUTTON THE SAME - View Deal ... ALL OTHER VIEW DEALS SHOULD BE GREY - BUT THE EBAY AND TCG PLAYER AND AMAZON ONES ARE GREEN"; "EVEN IF THERE ISNT A
+PRICE - THE TOP THREE ROWS SHOULD BE 1. TCGPLAYER, 2. EBAY, 3. AMAZON - AND IF THERE IS NO PRICE JUST MAKE THE BUTTON SAY "CHECK ON XXX"". Every price table opens with
+those three rows, always. A price: "View deal". None: a tagged search with "Check on TCGplayer / eBay / Amazon" and no number. Those three buttons are green, every other
+store's is grey (`lib/buy-button.ts`). Never an eBay or Amazon price here. `tests/three-rows.test.ts`.
 
 ## Checks
 
