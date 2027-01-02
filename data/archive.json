@@ -146,6 +146,13 @@
    "name": "Stardust Trails",
    "line": "gun",
    "releasedOn": "2026-10-30"
+  },
+  "nt01-enter-naruto-uzumaki": {
+   "id": 24985,
+   "slug": "nt01-enter-naruto-uzumaki",
+   "name": "NT01: Enter: Naruto Uzumaki",
+   "line": "nar",
+   "releasedOn": "2027-06-25"
   }
  },
  "products": {
